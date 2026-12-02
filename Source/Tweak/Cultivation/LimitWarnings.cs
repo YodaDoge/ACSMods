@@ -46,8 +46,6 @@ namespace ACS_Yoda_Tweaks
 				var msgs = MessageMgr.Instance.m_mapLevelMsg.Where(x => x._AttributID == 35 && x._ThingID?.Contains(npc.ID) == true).ToList();
 				foreach (var msg in msgs)
 				{
-					
-					AddLog("Removed limit msg for " + npc.Name);
 					msg._OnlyBox = true;
 					//MessageMgr.Instance.RemoveMessage(35, new List<Thing> { npc });
 					Wnd_MessageBox.Instance.UpdateMessage();

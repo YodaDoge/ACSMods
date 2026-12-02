@@ -26,7 +26,6 @@ namespace ACS_Yoda_Tweaks
 			var found = npc.CheckCommand("MakeItem")?.Any(x => x != null && x.IsValid()) == true;
 			if (found)
 			{
-				AddLog("Cancel due to crafting command");
 				return true;
 			}
 			else
@@ -34,7 +33,6 @@ namespace ACS_Yoda_Tweaks
 				var job = npc.JobEngine.TryFindJob();
 				if (job is JobMakeItem)
 				{
-					AddLog("Found jobMakeItem");
 					return true;
 				}
 			}
@@ -51,7 +49,7 @@ namespace ACS_Yoda_Tweaks
 			public static bool GetBalancedCultivationActivity(ref JobBase __result, BehaviourBasePractice __instance, ref Npc npc, int seachr = 10000, bool tryfind = false)
 			{
 
-				if (!_info.Enabled || (npc.Rank != g_emNpcRank.Disciple) || npc.PropertyMgr.Practice.GongStateLevel > g_emGongStageLevel.God)
+				if (!_info.Enabled || npc.Rank != g_emNpcRank.Disciple || npc.PropertyMgr.Practice.GongStateLevel > g_emGongStageLevel.God)
 					return true;
 
 				try
@@ -64,10 +62,12 @@ namespace ACS_Yoda_Tweaks
 					if (npc.Rank == g_emNpcRank.Disciple && npc.CanDoDiscipleWork && npc.GongKind == g_emGongKind.Dao && npc.CanDoMagic()
 						&& npc.PropertyMgr.Practice.PracticeMode == g_emPracticeBehaviourKind.None)
 					{
-						Talisman.YoinkTalisman(npc, TaliType.Cultivation);
 
 						if (!npc.PropertyMgr.Practice.TouchNeck)
+						{
+							Talisman.YoinkTalisman(npc, TaliType.Cultivation);
 							Talisman.ToggleTalisman(npc, TaliType.Cultivation);
+						}
 
 						bool doFun = ShouldDoFun(npc);
 						if (doFun)
@@ -129,7 +129,7 @@ namespace ACS_Yoda_Tweaks
 							}
 
 						}
-						return false;
+						return __result == null;
 					}
 				}
 				catch (Exception ex)

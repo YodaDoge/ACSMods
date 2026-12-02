@@ -141,6 +141,7 @@
     <Compile Include="UI\A2H_SortOrder.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Fixes\ShowArtifactCraftingResult.cs" />
+    <Compile Include="Unfinished.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\README.md">

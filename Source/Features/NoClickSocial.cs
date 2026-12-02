@@ -14,7 +14,7 @@ using static ACS_Yoda_Tweaks.Mod;
 public class NoClickSocial : Mod
 {
 	public override Meta Info => _info;
-	private static Meta _info = new Meta("NoClickSocial", "No click Favor, Interrogation and drop manual button", false);
+	private static Meta _info = new Meta("NoClickSocial", "No click Favor, Infos & manual btn", false);
 
 	public NoClickSocial(bool defaultEnabled) : base(defaultEnabled)
 	{
@@ -36,7 +36,7 @@ public class NoClickSocial : Mod
 			try
 			{
 				_target = leftnpc;
-				if (!leftnpc.LikeHuman)
+				if (!leftnpc.IsSmartRace)
 					return;
 
 				JianghuMgr.Instance.KnowNpcAllData(leftnpc);
@@ -103,7 +103,7 @@ public class NoClickSocial : Mod
 				HideManualButton(__instance);
 				return;
 			}
-			if (!_target.LikeHuman)
+			if (!_target.IsSmartRace)
 				return;
 			try
 			{

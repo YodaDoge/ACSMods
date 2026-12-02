@@ -32,31 +32,31 @@ namespace ACS_Yoda_Tweaks
 			//new A2H_SortOrder().Info, 
 			//new HandworkPriority().Info,
 			//new CopyBuildThing(true).Info,
-			new ReactiveDisciples(true).Info,
-			new MindfulDresser(true).Info,
 			new CultivationTweaks(true).Info,
+			new ReactiveDisciples(true).Info,
 			new RightClick(true).Info,
+			new MindfulDresser(true).Info,
 
 			//default off
-			new MasterNoBreakGuard(false).Info,
-			new AutoPause(false).Info,
-			new OneClickInterrogate(false).Info,
-			new AmbientLightMod(false).Info,
 			new A2H(false).Info,
-			new SmeltManual(false).Info,
-			new FogRemover(false).Info,
-			new Everywhere(false).Info,
-			new EmptyPrio(false).Info,
-			new ShowManual(false).Info,
-			new PolicyEventTimer(false).Info,
-			new ImmortalSaveLoad(false).Info,
+			new AutoPause(false).Info,
 			new AutoTalismanToggle(false).Info,
-			new MiracleMaster(true).Info,
-			new NoClickSocial(false).Info
+			new AmbientLightMod(false).Info,
+			new MasterNoBreakGuard(false).Info,
+			new ShowManual(false).Info,
+			new Everywhere(false).Info,
+			new ImmortalSaveLoad(false).Info,
+			new NoClickSocial(false).Info,
+			new OneClickInterrogate(false).Info,
+			new FogRemover(false).Info,
+			new PolicyEventTimer(false).Info,
+			new SmeltManual(false).Info,
+			new EmptyPrio(false).Info,
+			//new MiracleMaster(true).Info,
 		};
 
 		private const string ConfigName = "ACS_Yoda_Tweaks";
-		public static bool IsYodaMachine => Environment.MachineName == "YODADOGE";
+		public static bool IsYodaMachine =>  Environment.MachineName == "YODADOGE";
 		public static string ModName = "Yoda's Tweaks and Fixes";
 		public static string RootWorkshopUrl = @"https://steamcommunity.com/sharedfiles/filedetails/?id=";
 		public static string HarmonyConflictReadme = @"https://github.com/YodaDoge/ACSMods?tab=readme-ov-file#harmony-warning";
@@ -207,7 +207,7 @@ namespace ACS_Yoda_Tweaks
 					if (thing != null)
 					{
 						if (thing is Npc npc)
-							AddLog($"{npc.JobEngine.CurJob?.GetType()?.Name} cmd {npc.JobEngine.CurJob?.CMD?.GetType()?.Name}");
+							AddLog($"stage {npc.PropertyMgr.Practice?.GongStateLevel} Neck {npc.PropertyMgr.Practice?.CurNeck?.Kind} touchy {npc.PropertyMgr.Practice.TouchNeck}");
 						else if (thing is ItemThing it)
 							AddLog($"{thing.TagData.CheckTag("_LableTrousers")} {thing.TagData.CheckTag("_WearAble")} {thing.Camp} {thing.Rate}  {thing.def.Item.Equip.NeedSex} ");
 						else if (thing is BuildingThing b)

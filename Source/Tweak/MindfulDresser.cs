@@ -31,7 +31,7 @@ public class MindfulDresser : Mod
 			return TaliSearchResult.Invalid;
 
 		var talisman = Talisman.GetEquipped(npc, spell);
-		if (talisman?.def.Name == Talisman.TalismanTiers[2]) //max tier already
+		if (talisman?.def.Name == Talisman.TalismanTiers[0]) //max tier already
 			return TaliSearchResult.MaxTier;
 
 		//check if we already have a command to equip this talisman
@@ -40,12 +40,12 @@ public class MindfulDresser : Mod
 				?.Any(cmd => ThingMgr.Instance.FindThingByID(cmd.ItemId) is ItemThing item && item.m_spell == spell) == true)
 			return TaliSearchResult.Found;
 
-		var mintier = 0; // 1 = worst , 3 = best
+		var mintier = 3; 
 		if (talisman != null)
-			mintier = Array.IndexOf(Talisman.TalismanTiers, talisman.def.Name) + 1;
+			mintier = Array.IndexOf(Talisman.TalismanTiers, talisman.def.Name);
 
 		ItemThing itemThing = Talisman.TalismanTiers
-										.Skip(mintier)
+										.Take(mintier)
 										.Select(t => npc.map.Things.FindItem(npc, 9999, t, con: x => !IsFengShuiItem(x) && x.m_spell == spell))
 										.FirstOrDefault(x => x != null);
 		if (itemThing == null)

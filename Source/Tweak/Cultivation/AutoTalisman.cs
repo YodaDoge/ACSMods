@@ -66,8 +66,8 @@ namespace ACS_Yoda_Tweaks
 						Talisman.YoinkTalisman(npc, TaliType.Adventure);
 					else if (type == "AbsorbLing" && objs.Contains("ClosedDoor"))
 						Talisman.YoinkTalisman(npc, TaliType.Cultivation);
-					else if (type == "BrokenNeck")
-						Talisman.YoinkTalisman(npc, GetBreakType(npc));
+					else if (type == "BrokenNeck" && (npc.PropertyMgr.Practice.CurNeck?.Kind == g_emGongBottleNeckType.Chance || npc.PropertyMgr.Practice.CurNeck?.Kind == g_emGongBottleNeckType.Gold))
+						Talisman.YoinkTalisman(npc, TaliType.Breakthrough);
 				}
 				catch (Exception ex)
 				{
@@ -102,17 +102,11 @@ namespace ACS_Yoda_Tweaks
 			private static TaliType GetBreakType(Npc npc)
 			{
 				var practice = npc.PropertyMgr.Practice;
-				var type = practice.CurNeck.Kind == g_emGongBottleNeckType.Thunder ? TaliType.Battle : TaliType.Breakthrough;
-
-				//AddLog("{0} enter neck type {1}", __instance.Worker.GetName(), practice.CurNeck.Kind);
-				if (practice.CurNeck?.Kind == g_emGongBottleNeckType.God || practice.CurNeck == null) //null = shapeshift
-				{
-					//var kind = (__instance.CMD as CommandBrokenNeck).brokenkind;
-					// age/attainment/xx tribulation
-					type = TaliType.Battle;
-				}
-
-				return type;
+				if (practice.CurNeck == null 
+					|| practice.GongStateLevel == g_emGongStageLevel.God2
+					|| practice.CurNeck.Kind == g_emGongBottleNeckType.Thunder) //null = shapeshift
+					return TaliType.Battle;
+				return TaliType.Breakthrough;
 			}
 
 			[HarmonyPostfix]

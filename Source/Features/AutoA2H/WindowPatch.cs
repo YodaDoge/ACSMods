@@ -44,7 +44,6 @@ namespace ACS_Yoda_Tweaks.AutoA2H
 
 				try
 				{
-					AddLog("ShowNpc");
 					_hadError = false;
 					InitNullLists(npc);
 					var window = SingletonWindowEx<Wnd_A2HCreateAgg, UI_A2HCreateAgg>.Instance;

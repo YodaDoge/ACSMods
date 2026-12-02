@@ -68,7 +68,6 @@ namespace ACS_Yoda_Tweaks
 					}
 					else
 					{
-						AddLog($"Removed {_lastNpc.GetName()} ");
 						SchoolMgr.Instance.TangRemoveNpc(_lastNpc.TangJoined, _lastNpc);
 					}
 

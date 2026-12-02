@@ -66,12 +66,14 @@ namespace ACS_Yoda_Tweaks
 		{
 			if (Mod.IsYodaMachine)
 			{
-				if (!npc.IsRealPlayerThing)
+				if (!npc.IsRealPlayerThing || !npc.AutoWear)
 					return;
 
 				var practice = npc.PropertyMgr.Practice;
+
 				bool outerSafe = !npc.IsMagicRank && wantedType != TaliType.Outer;
-				if (outerSafe || practice.GongStateLevel >= g_emGongStageLevel.God || (practice.TouchNeck && practice.NextStage?.Level >= (int)g_emGongStageLevel.God))
+
+				if (outerSafe )
 					return;
 
 				if (wantedType == TaliType.Breakthrough)
@@ -89,6 +91,7 @@ namespace ACS_Yoda_Tweaks
 				else if (wantedType == TaliType.Adventure)
 				{
 					Talisman.GetFirstFoundSpell(npc, new[] { HeavenSentFu });
+					Talisman.GetFirstFoundSpell(npc, new[] { ForeSeer });
 					Talisman.GetFirstFoundSpell(npc, _adventureSpeedFu);
 				}
 			}
@@ -96,7 +99,7 @@ namespace ACS_Yoda_Tweaks
 
 		public static void GetFirstFoundSpell(Npc npc, IEnumerable<string> spells)
 		{
-			if (npc.GongKind == g_emGongKind.Body || npc.GongKind == g_emGongKind.God || !npc.IsRealPlayerThing)
+			if (npc.GongKind == g_emGongKind.Body || !npc.IsRealPlayerThing)
 				return;
 			foreach (var usefulSpell in spells)
 			{
@@ -108,6 +111,7 @@ namespace ACS_Yoda_Tweaks
 
 		public const string StoryFu = "Spell_ReadNovel";
 		public const string HeavenSentFu = "Spell_TongTian1";
+		public const string ForeSeer = "Spell_VisionRadius";
 		private const string DarkArmorFu = "Spell_Shield1";
 		private static string[] _mindstateFu = new string[] { "Spell_MindState2", "Spell_Fu", "Spell_MindState1" };
 		private static string[] _cultivationSpeedFu = new string[] { "Spell_DeepPracticeSpeedSpecialCoefficient2", "Spell_DeepPracticeSpeedSpecialCoefficient1" };
@@ -160,7 +164,7 @@ namespace ACS_Yoda_Tweaks
 			}
 		}
 
-		public static string[] TalismanTiers = new string[] { "Item_Spell", "Item_SpellLv2", "Item_SpellLv3", };
+		public static string[] TalismanTiers = new string[] { "Item_SpellLv3", "Item_SpellLv2", "Item_Spell" };
 		private static string[] BCProbs = new string[] { "MindState" };
 		private static string[] CultivationProbs = new string[] { "MindState", "PracticeSpeed" };
 		private static string[] BattleProps = new string[] { "Shield", "Fabao", "Spell", "Artifact" };

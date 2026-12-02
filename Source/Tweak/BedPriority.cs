@@ -47,6 +47,33 @@ namespace ACS_Yoda_Tweaks
 			//	ShowLog(Environment.StackTrace);
 			//}
 
+			//[HarmonyPostfix]
+			//[HarmonyPatch(typeof(FoodNeed), "OnValueChange")]
+			//public static void StaminaShit(FoodNeed __instance, float value, float old, float ___offset, BiomeNeedData ___NeedDef)
+			//{
+			//	if (!__instance.npc.Name.Contains("Debug123"))
+			//		return;
+
+			//	var sub = ___NeedDef.SubSpeed[__instance.GetLevel() - 1] * __instance.npc.GetProperty("NutritionConsumeConstant");
+			//	AddLog("subval: {0}", sub);
+			//	return;
+
+			//	bool isLower = (double)old > (double)value;
+			//	if (isLower)
+			//	{
+			//		float num = ___NeedDef.SubSpeed[__instance.GetLevel() - 1] * __instance.npc.GetProperty("NutritionConsumeConstant");
+			//		if (__instance.npc.IsSleeping)
+			//			num *= 0.33f;
+			//		if ((double)__instance.Value > 160f - 60.0)
+			//			num *= 20f;
+			//		var diff = num - __instance.npc.GetProperty("NutritionWaterAutoRecover");
+
+			//		AddLog("diff: {0} consumption: {1} recovery:{2}", diff, num, __instance.npc.GetProperty("NutritionWaterAutoRecover"));
+			//		//AddLog("old: {0} new: {1} offsett:{2}", (double)old, (double)value, ___offset);
+			//		AddLog(Environment.StackTrace);
+			//	}
+			//}
+
 			[HarmonyPostfix]
 			[HarmonyPatch(typeof(NpcPractice), "Up2Disciple")]
 			public static void Up2Disciple(Npc ___me)
