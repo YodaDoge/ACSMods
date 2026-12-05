@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using UnityEngine;
 using XiaWorld;
 
@@ -10,15 +11,18 @@ namespace ACS_Yoda_Tweaks
 	public class SimulateAttainmentModifiers : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("SimulateAttainmentModifiers", "Always apply negative attainment stuff existing on map", false);
+		private static Meta _info = new Meta("SimulateAttainmentModifiers", "Simulate -Attainment Gear on XP consumption", false);
 		public SimulateAttainmentModifiers(bool defaultEnabled) : base(defaultEnabled)
 		{
 		}
+
+		private static string FormatString = "Simulate {0} Attainment Gear on XP consumption";
 
 		[HarmonyPatch]
 		public static class Patch
 		{
 			private static string AttainmentMod = "AbilityLvAddV";
+			private static int lastVal = 0;
 
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(NpcPractice), nameof(NpcPractice.GetTreeExpNeed), new System.Type[] { typeof(int), typeof(int) })]
@@ -33,6 +37,7 @@ namespace ACS_Yoda_Tweaks
 						return true;
 
 					int num = 0;
+					int simulationModifier = 0;
 					num = (__instance.Gong.YinYang == 0 || __instance.LogicStage < 10) ? __instance.GetDaoHang() :
 						yinyang == -1 ? __instance.GetYinDaoHang() :
 						yinyang == 1 ? __instance.GetYangDaoHang()
@@ -42,11 +47,19 @@ namespace ACS_Yoda_Tweaks
 					if (!hasAttainmentTalisman)
 					{
 						var shroudingValue = FindShroudingTalisman(npc);
-						num += shroudingValue;
+						simulationModifier += shroudingValue;
 					}
 
-					int itemMods = FindAttainmentItems(npc);
-					num += itemMods;
+					simulationModifier += FindAttainmentItems(npc);
+					if (simulationModifier != 0 && simulationModifier != lastVal)
+					{
+						lastVal = simulationModifier;
+						_info.Description = string.Format(FormatString, simulationModifier);
+						AddLog("+Simulated Attainment Modifier: {0} for {1}", simulationModifier, npc.Name);
+					}
+					//AddLog("Simulated Attainment Modifier: {0} for {1}", simulationModifier, npc.Name);
+
+					num += simulationModifier;
 					float cangJingGeLearnBuff = CangJingGeMgr.Instance.GetCangJingGeLearnBuff();
 					__result = 1f * (float)dif * (400f + (float)(2 * num * num)) * (1f + GameEventMgr.Instance.GetCurDriver().TreeExpAddtion) * (1f - cangJingGeLearnBuff);
 					return false;
@@ -89,12 +102,12 @@ namespace ACS_Yoda_Tweaks
 			}
 
 			private static float lastCheck = 0;
-			private static int lastVal = 0;
+			private static int cachedVal = 0;
 			const float checkInterval = 2f;
 			private static int FindShroudingTalisman(Npc npc)
 			{
 				if (World.Instance.TolSecond - lastCheck < checkInterval)
-					return lastVal;
+					return cachedVal;
 
 				lastCheck = World.Instance.TolSecond;
 
@@ -106,8 +119,8 @@ namespace ACS_Yoda_Tweaks
 
 				var mod = fu.Any() ? fu.Min(x => (int)Math.Round((x.EquptData?.FirstOrDefault(f => f.name == AttainmentMod)?.addv * x.GetQualityEquipValue()) ?? 0)) : 0;
 
-				lastVal = mod;
-				return lastVal;
+				cachedVal = mod;
+				return cachedVal;
 			}
 		}
 	}

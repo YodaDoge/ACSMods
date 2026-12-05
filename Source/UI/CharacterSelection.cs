@@ -27,7 +27,6 @@ namespace ACS_Yoda_Tweaks
 		[HarmonyPatch]
 		public static class Patch
 		{
-
 			[HarmonyPostfix]
 			[HarmonyPatch(typeof(Wnd_GameMain), "OnInit")]
 			public static void MultiEatItem(Wnd_GameMain __instance)
@@ -39,19 +38,37 @@ namespace ACS_Yoda_Tweaks
 					eatCmd.Act = delegate (Thing t, AreaBase a)
 					{
 						ItemThing item = t as ItemThing;
-						Wnd_SelectNpc.Instance.Select(delegate (List<int> npcids)
+
+						if (t.def.Name == "Item_QiZhi")
 						{
-							if (npcids != null && npcids.Count > 0)
+							Wnd_SelectNpc.Instance.Select((Action<List<int>>)(npcids =>
 							{
-								foreach (int npcid in npcids)
+								if (npcids != null && npcids.Count > 0)
 								{
-									item.DoDropFromBag();
-									TongLingMgr.Instance.TriggerJingGuaiStory("JGRuin", t, runaway: true);
-									Npc npc = ThingMgr.Instance.FindThingByID(npcid) as Npc;
-									npc.AddCommand("EatItem", item);
+									foreach (int npcid in npcids)
+									{
+										item.DoDropFromBag();
+										TongLingMgr.Instance.TriggerJingGuaiStory("JGRuin", t, runaway: true);
+										Npc npc = ThingMgr.Instance.FindThingByID(npcid) as Npc;
+										npc.AddCommand("EatItem", item);
+									}
 								}
-							}
-						}, maxcount: item.FreeCount);
+							}), maxcount: item.FreeCount, con: (npc => !npc.IsLingShou && npc.A2H == null && npc.CheckCommand("EatItem")?.Any(x => x != null && x.IsValid()) != true), searchRaceType: g_emNpcRaceType.Animal);
+						}
+						else
+							Wnd_SelectNpc.Instance.Select(delegate (List<int> npcids)
+							{
+								if (npcids != null && npcids.Count > 0)
+								{
+									foreach (int npcid in npcids)
+									{
+										item.DoDropFromBag();
+										TongLingMgr.Instance.TriggerJingGuaiStory("JGRuin", t, runaway: true);
+										Npc npc = ThingMgr.Instance.FindThingByID(npcid) as Npc;
+										npc.AddCommand("EatItem", item);
+									}
+								}
+							}, maxcount: item.FreeCount);
 					};
 				}
 				catch (Exception ex)

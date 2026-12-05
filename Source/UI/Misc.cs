@@ -41,6 +41,53 @@ namespace ACS_Yoda_Tweaks
 			}
 
 			[HarmonyPostfix]
+			[HarmonyPatch(typeof(Wnd_GameMain), "OnInit")]
+			public static void FlagUnassignedAnimals(Wnd_GameMain __instance)
+			{
+				try
+				{
+					var assignCmd = ThingUICommandDefine.sThingUICommands.GetValueSafe(g_emSelectThingSort.BreedingSpace);
+					var eatCmd = assignCmd.FirstOrDefault(x => x.Name == TFMgr.Get("指定动物")); //assign
+					eatCmd.Act = delegate (Thing t, AreaBase a)
+					{
+						AreaBreeding areaBreeding = a as AreaBreeding;
+						List<string> stringList = new List<string>();
+						int areaid = areaBreeding.ID;
+						HashSet<int> lhs = new HashSet<int>();
+						Wnd_SelectNpc.Instance.Select((Action<List<int>>)(rs =>
+						{
+							if (rs == null)
+								return;
+							int count = rs.Count;
+							for (int index = 0; index < count; ++index)
+							{
+								int r = rs[index];
+								(ThingMgr.Instance.FindThingByID(r) as Npc).BrAnimalData.BAreaID = areaid;
+								lhs.Remove(r);
+							}
+							foreach (int id in lhs)
+								(ThingMgr.Instance.FindThingByID(id) as Npc).BrAnimalData.BAreaID = 0;
+						}), maxcount: areaBreeding.m_lisGrids.Count, con: (Func<Npc, bool>)(npc => !npc.IsLingShou), searchRaceType: g_emNpcRaceType.Animal, checkSelected: (Func<Npc, bool>)(npc =>
+						{
+							bool flag = npc.BrAnimalData != null && npc.BrAnimalData.BAreaID == areaid;
+							if (flag)
+								lhs.Add(npc.ID);
+							return flag;
+						}),
+						renderfunc: (itm, npc) =>
+						{
+							itm.text = (npc.BrAnimalData != null && (npc.BrAnimalData.BAreaID == 0 || AreaMgr.Instance.m_lisAreas?.Any(x => x.ID == npc.BrAnimalData.BAreaID) != true) ? "笼" : "") + npc.Name;
+						});
+					};
+				}
+				catch (Exception ex)
+				{
+					ShowMessage(ex);
+				}
+			}
+
+
+			[HarmonyPostfix]
 			[HarmonyPatch(typeof(UI_NpcInfo), "ConstructFromXML")]
 			public static void BiggerThoughtWindow(UI_NpcInfo __instance, XML xml)
 			{

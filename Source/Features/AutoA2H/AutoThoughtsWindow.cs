@@ -42,10 +42,11 @@ namespace ACS_Yoda_Tweaks.AutoA2H
 				frame.width = ConfigList.width = width = 250;
 				ConfigList.margin = listMargin;
 
-				var btnSave = (GButton)UIPackage.CreateObjectFromURL("ui://ncbwb41mv9j6ah");
-				btnSave.name = "btnCopy";
-				btnSave.title = btnSave.text = "Copy";
-				btnSave.onClick.Add(e =>
+				var btnCopy = (GButton)UIPackage.CreateObjectFromURL("ui://ncbwb41mv9j6ah");
+				btnCopy.name = "btnCopy";
+				btnCopy.title = btnCopy.text = "Copy";
+				btnCopy.tooltips = "CTRL: Copy to clipboard";
+				btnCopy.onClick.Add(e =>
 				{
 					_copy = GetCheckedThoughts(_npc);
 					if(Ctrl)
@@ -55,6 +56,7 @@ namespace ACS_Yoda_Tweaks.AutoA2H
 				var btnPaste = (GButton)UIPackage.CreateObjectFromURL("ui://ncbwb41mv9j6ah");
 				btnPaste.name = "btnPaste";
 				btnPaste.title = btnPaste.text = "Paste";
+				btnPaste.tooltips = "CTRL: Paste from clipboard";
 				btnPaste.onClick.Add(e =>
 				{
 					if (_npc != null && _copy != null)
@@ -67,10 +69,10 @@ namespace ACS_Yoda_Tweaks.AutoA2H
 							Update(_npc, _copy);
 					}
 				});
-				AddChild(btnSave);
+				AddChild(btnCopy);
 				AddChild(btnPaste);
 
-				btnSave.SetPosition(position.x, position.y + 5, position.z - 1);
+				btnCopy.SetPosition(position.x, position.y + 5, position.z - 1);
 				btnPaste.SetPosition(position.x, position.y + 32, position.z - 1);
 
 				txtSearch = (UI_InputTextField)UIPackage.CreateObject("InGame", "InputTextField");

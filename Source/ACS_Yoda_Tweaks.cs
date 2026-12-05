@@ -44,15 +44,15 @@ namespace ACS_Yoda_Tweaks
 			new AmbientLightMod(false).Info,
 			new MasterNoBreakGuard(false).Info,
 			new ShowManual(false).Info,
-			new Everywhere(false).Info,
 			new ImmortalSaveLoad(false).Info,
+			new Everywhere(false).Info,
 			new NoClickSocial(false).Info,
 			new OneClickInterrogate(false).Info,
 			new FogRemover(false).Info,
+			new EmptyPrio(false).Info,
 			new PolicyEventTimer(false).Info,
 			new SmeltManual(false).Info,
-			new EmptyPrio(false).Info,
-			//new MiracleMaster(true).Info,
+			new SimulateAttainmentModifiers(false).Info,
 		};
 
 		private const string ConfigName = "ACS_Yoda_Tweaks";
@@ -209,7 +209,7 @@ namespace ACS_Yoda_Tweaks
 						if (thing is Npc npc)
 							AddLog($"stage {npc.PropertyMgr.Practice?.GongStateLevel} Neck {npc.PropertyMgr.Practice?.CurNeck?.Kind} touchy {npc.PropertyMgr.Practice.TouchNeck}");
 						else if (thing is ItemThing it)
-							AddLog($"{thing.TagData.CheckTag("_LableTrousers")} {thing.TagData.CheckTag("_WearAble")} {thing.Camp} {thing.Rate}  {thing.def.Item.Equip.NeedSex} ");
+							AddLog($"{thing.def.Name} {thing.TagData.CheckTag("_WearAble")} {thing.Camp} {thing.Rate}  {thing.def.Item.Equip.NeedSex} ");
 						else if (thing is BuildingThing b)
 						{
 							AddLog($"{thing.def.Name} ");
