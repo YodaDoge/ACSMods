@@ -1,10 +1,16 @@
-﻿using HarmonyLib;
+﻿using FairyGUI;
+using FairyGUI.Utils;
+using HarmonyLib;
+using Steamworks;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
 using UnityEngine;
+using WebSocketSharp;
 using XiaWorld;
+using XiaWorld.Fight;
+using XiaWorld.UI.InGame;
 
 namespace ACS_Yoda_Tweaks
 {
@@ -16,19 +22,112 @@ namespace ACS_Yoda_Tweaks
 		{
 		}
 
-		private static string FormatString = "Simulate {0} Attainment Gear on XP consumption";
+		protected static IEnumerable<ItemThing> FindThingAnywhere(string name, string spellName = null)
+		{
+			foreach (KeyValuePair<int, Thing> keyValuePair in ThingMgr.Instance.m_mapThingbyID)
+			{
+				Thing thing = keyValuePair.Value;
+				if (thing != null && thing is ItemThing)
+				{
+					ItemThing itemThing = thing as ItemThing;
+					if (itemThing.def.Name == name)
+					{
+						if(spellName != null && itemThing.m_spell != spellName)
+							continue;
+
+						if (itemThing.InWhoseBag <= 0)
+							yield return itemThing;
+						else 
+						{
+							Thing thingById = ThingMgr.Instance.FindThingByID(itemThing.InWhoseBag);
+							if (thingById.Camp == g_emFightCamp.Player && thingById.IsValid && !thingById.IsHide && thingById as Npc == null)
+							{
+								yield return itemThing;
+							}
+						}
+						
+					}
+				}
+			}
+		}
+
+		private static string FormatString = "{0} Attainment simulated";
+		private static string _text;
+		private static string _tooltip;
 
 		[HarmonyPatch]
 		public static class Patch
 		{
+			private static string lblName = "lblSimulationOffSet";
 			private static string AttainmentMod = "AbilityLvAddV";
 			private static int lastVal = 0;
+
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(UI_WindowSkillTree), "ConstructFromXML")]
+			public static void AddSimulationLabel(UI_WindowSkillTree __instance, XML xml)
+			{
+				AddLabel(__instance);
+				//create form resource ult __instance.m_n155.resourceURL;
+			}
+
+			private static GObject AddLabel(GComponent __instance)
+			{
+				var lblSimulationOffSet = new GRichTextField();
+				lblSimulationOffSet.name = lblName;
+				lblSimulationOffSet.text = string.Empty;
+				lblSimulationOffSet.fontsize = 13;
+				__instance.AddChild(lblSimulationOffSet);
+				lblSimulationOffSet.LeftBottom();
+				lblSimulationOffSet.x += 45;
+				lblSimulationOffSet.y -= 22;
+				lblSimulationOffSet.width = 200f;
+				lblSimulationOffSet.height = 20f;
+				
+				return lblSimulationOffSet;
+			}
+
+			private static void UpdateInfo(GObject lbl)
+			{
+				if (lbl != null)
+				{
+					lbl.text = _info.Enabled ? _text : string.Empty;
+					lbl.tooltips = _info.Enabled ? _tooltip : string.Empty;
+				}
+			}
+
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(Wnd_SkillTree), "OnShowUpdate")]
+			public static void AddSimulationLabel(Wnd_SkillTree __instance, object[] objs)
+			{
+				var lbl = __instance.UIInfo.GetChild(lblName);
+				UpdateInfo(lbl);
+			}
+
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(UI_CangJingGeWindow), "ConstructFromXML")]
+			public static void AddScriptoriumLabel(UI_CangJingGeWindow __instance, XML xml)
+			{
+				var lbl = AddLabel(__instance);
+				_lblScriptorium = new WeakReference(lbl);
+				lbl.y -= 25;
+				lbl.x += 15;
+			}
+
+			static WeakReference _lblScriptorium;
+
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(Wnd_CangJingGeWindow), "OnShowUpdate")]
+			public static void ShowScriptoriumLabel(Wnd_CangJingGeWindow __instance, ref object[] objs)
+			{
+				var lbl = _lblScriptorium.IsAlive ? _lblScriptorium.Target as GObject : null;
+				UpdateInfo(lbl);
+			}
 
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(NpcPractice), nameof(NpcPractice.GetTreeExpNeed), new System.Type[] { typeof(int), typeof(int) })]
 			public static bool GetTreeExpNeed(NpcPractice __instance, int dif, int yinyang, ref float __result)
 			{
-				if (!IsYodaMachine)
+				if (!_info.Enabled)
 					return true;
 				try
 				{
@@ -37,29 +136,30 @@ namespace ACS_Yoda_Tweaks
 						return true;
 
 					int num = 0;
-					int simulationModifier = 0;
 					num = (__instance.Gong.YinYang == 0 || __instance.LogicStage < 10) ? __instance.GetDaoHang() :
 						yinyang == -1 ? __instance.GetYinDaoHang() :
 						yinyang == 1 ? __instance.GetYangDaoHang()
 						: Mathf.Min(__instance.GetYinDaoHang(), __instance.GetYangDaoHang());
 
+					int simulationModifier = 0;
 					bool hasAttainmentTalisman = Talisman.GetEquipped(npc).Any(x => x.Key.EquptData?.Any(e => e.name == AttainmentMod) == true);
 					if (!hasAttainmentTalisman)
 					{
 						var shroudingValue = FindShroudingTalisman(npc);
 						simulationModifier += shroudingValue;
+						mods[0] =  $"{shroudingValue} Heavenshrouding Talisman" ;
 					}
 
 					simulationModifier += FindAttainmentItems(npc);
 					if (simulationModifier != 0 && simulationModifier != lastVal)
 					{
 						lastVal = simulationModifier;
-						_info.Description = string.Format(FormatString, simulationModifier);
-						AddLog("+Simulated Attainment Modifier: {0} for {1}", simulationModifier, npc.Name);
+						_text = string.Format(FormatString, simulationModifier);
+						_tooltip = string.Join("\n", mods.Where(x => !string.IsNullOrEmpty(x)).ToArray());
 					}
-					//AddLog("Simulated Attainment Modifier: {0} for {1}", simulationModifier, npc.Name);
 
 					num += simulationModifier;
+					num = Mathf.Max(0, num);
 					float cangJingGeLearnBuff = CangJingGeMgr.Instance.GetCangJingGeLearnBuff();
 					__result = 1f * (float)dif * (400f + (float)(2 * num * num)) * (1f + GameEventMgr.Instance.GetCurDriver().TreeExpAddtion) * (1f - cangJingGeLearnBuff);
 					return false;
@@ -71,33 +171,47 @@ namespace ACS_Yoda_Tweaks
 				}
 			}
 
+			static string[] mods = new string[4] ;
 			private static int FindAttainmentItems(Npc npc)
 			{
+				mods[1] = mods[2] = mods[3] = null;
 				int itemMods = 0;
 				if (npc.Sex == g_emNpcSex.Male)
 				{
-					var chest = npc.map.Things.FindItems(npc, 9999, 1, "Item_SP_Clothes4", nocheckAct: true)?.FirstOrDefault(); //Shroud Tunic
-					if (chest != null)
+					if (FindThingAnywhere("Item_SP_Clothes4").Any()) // Shroud tunic
+					{
 						itemMods -= 8;
+						mods[2]= "-8 Shroud Tunic";
+					}
 
-					var pants = npc.map.Things.FindItems(npc, 9999, 1, "Item_SP_Trousers4", nocheckAct: true)?.FirstOrDefault(); //Shroud pants
-					if (pants != null)
+					if (FindThingAnywhere("Item_SP_Trousers4").Any()) // Shroud pants
+					{
 						itemMods -= 8;
+						mods[3]= "-8 Shroud Pants";
+					}
 				}
 				else
 				{
-					var chest = npc.map.Things.FindItems(npc, 9999, 1, "Item_SP_Clothes8", nocheckAct: true)?.FirstOrDefault(); //Flow Tunic
-					if (chest != null)
+					if (FindThingAnywhere("Item_SP_Clothes8").Any()) //Flow Tunic
+					{
 						itemMods -= 8;
+						mods[2]= "-8 Flow Tunic";
+					}
 
-					var pants = npc.map.Things.FindItems(npc, 9999, 1, "Item_SP_Trousers8", nocheckAct: true)?.FirstOrDefault(); //Flow pants
-					if (pants != null)
+					if (FindThingAnywhere("Item_SP_Trousers8").Any()) //Flow pants
+					{
 						itemMods -= 8;
+						mods[3]= "-8 Flow pants";
+					}
 				}
 
-				var seed = npc.map.Things.FindItems(npc, 9999, 1, "Item_Dan_LingYuanZhong", nocheckAct: true)?.FirstOrDefault(); //SpiritSeed
+				var seed = FindThingAnywhere("Item_Dan_LingYuanZhong"); //SpiritSeed
 				if (seed != null)
+				{
 					itemMods -= 25;
+					mods[1] = "-25 Spirit Seed";
+				}
+
 				return itemMods;
 			}
 
@@ -113,9 +227,9 @@ namespace ACS_Yoda_Tweaks
 
 				string heavenShroudingSpellName = "Spell_TongTian2";
 				var fu = new List<ItemThing>();
-				fu.AddRange(npc.map.Things.FindItems(npc, 9999, 9999, "Item_SpellLv3", con: x => x.m_spell == heavenShroudingSpellName, nocheckAct: true) ?? new List<ItemThing>());
-				fu.AddRange(npc.map.Things.FindItems(npc, 9999, 9999, "Item_SpellLv2", con: x => x.m_spell == heavenShroudingSpellName, nocheckAct: true) ?? new List<ItemThing>());
-				fu.AddRange(npc.map.Things.FindItems(npc, 9999, 9999, "Item_Spell", con: x => x.m_spell == heavenShroudingSpellName, nocheckAct: true) ?? new List<ItemThing>());
+				fu.AddRange(FindThingAnywhere("Item_SpellLv3", heavenShroudingSpellName));
+				fu.AddRange(FindThingAnywhere("Item_SpellLv2", heavenShroudingSpellName));
+				fu.AddRange(FindThingAnywhere("Item_Spell", heavenShroudingSpellName));
 
 				var mod = fu.Any() ? fu.Min(x => (int)Math.Round((x.EquptData?.FirstOrDefault(f => f.name == AttainmentMod)?.addv * x.GetQualityEquipValue()) ?? 0)) : 0;
 

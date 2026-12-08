@@ -24,16 +24,15 @@ namespace ACS_Yoda_Tweaks
 		[HarmonyPatch]
 		public static class Patch
 		{
-			private static Dictionary<AreaTang, List<int>> areaToNpcs = new Dictionary<AreaTang, List<int>>();
-
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(AreaTang), "Step")]
 			public static void Step(AreaTang __instance, ref List<int> ___Npcs, float dt)
 			{
-				if (!_info.Enabled) return;
+				if (!_info.Enabled) 
+					return;
 				try
 				{
-					if (__instance.T >= 5f - 0.01f)
+					if (__instance.T >= 5f - 0.07f)
 					{
 						foreach (var item in ThingMgr.Instance.NpcList.Where(x => x.TangJoined == __instance.BindTang).Select(x => x.ID))
 						{
@@ -53,7 +52,8 @@ namespace ACS_Yoda_Tweaks
 			[HarmonyPatch(typeof(AreaTang), "OnNpcLeaveArea")]
 			public static bool OnNpcLeaveArea(Npc npc, int key)
 			{
-				if (!_info.Enabled) return true;
+				if (!_info.Enabled) 
+					return true;
 				return false;
 			}
 		}
