@@ -16,21 +16,24 @@ namespace ACS_Yoda_Tweaks.AutoA2H
 		[HarmonyPatch]
 		public static class Patch
 		{
-			static AutoThoughtsWindow _panelAutoThink;
 			private static string PanelName;
+			static WeakReference _panelRef = null;
 
 			private static void InitPanel(Wnd_A2HCreateAgg __instance, Npc npc, List<string> selectedThoughts)
 			{
-				var panelAutoThink = _panelAutoThink; // private variable to make findref stuff easier
-				if (_panelAutoThink == null || string.IsNullOrEmpty(PanelName) || __instance.GetChild(PanelName) == null) 
+				var panelAutoThink = string.IsNullOrEmpty(PanelName) ? null : (AutoThoughtsWindow)__instance.GetChild(PanelName);
+				if (_panelRef?.IsAlive == false)
+					AddLog("AutoThoughtsWindow reference lost, recreating");
+
+				if (panelAutoThink == null || __instance.GetChild(PanelName) == null)
 				{
 					panelAutoThink = new AutoThoughtsWindow();
 					PanelName = panelAutoThink.name;
 					__instance.AddChild(panelAutoThink);
+					_panelRef = new WeakReference(panelAutoThink);
 					panelAutoThink.SetPosition(panelAutoThink.position.x - (panelAutoThink.size.x + 2), panelAutoThink.y + 10, panelAutoThink.z - 1);
 				}
 				panelAutoThink.Update(npc, selectedThoughts);
-				_panelAutoThink = panelAutoThink;
 			}
 
 			private static bool _hadError = false;
@@ -63,12 +66,15 @@ namespace ACS_Yoda_Tweaks.AutoA2H
 			[HarmonyPatch(typeof(Wnd_A2HCreateAgg), "OnHide")]
 			public static void OnHide(Wnd_A2HCreateAgg __instance, Npc ___npc)
 			{
-				if (!_info.Enabled || _hadError || _panelAutoThink == null)
+				if (!_info.Enabled || _hadError || _panelRef?.IsAlive != true)
+					return;
+				var panel = _panelRef.Target as AutoThoughtsWindow;
+				if (panel == null)
 					return;
 
 				try
 				{
-					AutoNPC[___npc.ID] = _panelAutoThink.GetCheckedThoughts(___npc);
+					AutoNPC[___npc.ID] = panel.GetCheckedThoughts(___npc);
 					var isNew = !MLLMain.AddOrOverWriteSave(_info.Name, AutoNPC);
 					ThinkIfYouCan(___npc);
 				}
