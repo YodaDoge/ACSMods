@@ -25,6 +25,35 @@ namespace ACS_Yoda_Tweaks
 		{
 		}
 
+		[HarmonyPrefix]
+		[HarmonyPatch(typeof(FabaoHeLianMgr), "GetFitValue")]
+		public static bool FixSubSpiritAttachmentElementRelation(Npc npc, ItemThing item, int lv, ref float __result)
+		{
+			float carryTime = item.GetCarryTime(npc.ID);
+			float num1 = -0.1f * (float)lv;
+			float num2 = -0.05f * (float)npc.PropertyMgr.Practice.HeLianCount;
+			g_emElementRelation emElementRelation = GameDefine.CheckElementRelation(npc.PropertyMgr.Practice.Gong.ElementKind, item.ElementKind);
+			float num3 = 0.0f;
+			switch (emElementRelation)
+			{
+				case g_emElementRelation.None:
+					num3 = -0.01f;
+					break;
+				case g_emElementRelation.Same:
+					num3 = 0.01f;
+					break;
+				case g_emElementRelation.Born:
+					num3 = 0.02f;
+					break;
+				case g_emElementRelation.Contrary:
+					num3 = -0.02f;
+					break;
+			}
+			float num4 = (float)item.Rate * num3;
+			__result = Mathf.Max(0.1f, 1.5f + carryTime + num1 + num2 + num4);
+			return false;
+		}
+
 		[HarmonyPatch]
 		public static class Patch
 		{
