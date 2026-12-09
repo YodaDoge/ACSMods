@@ -22,9 +22,9 @@ namespace ACS_Yoda_Tweaks
 
 		private static bool _pauseAfterLoad = false;
 
-		private static bool NeedsRest(Npc npc)
+		private static bool NeedsRest(Npc npc, int offset = 0)
 		{
-			return npc.Needs.GetNeedValue(g_emNeedType.Rest) <= 40;
+			return npc.Needs.GetNeedValue(g_emNeedType.Rest) <= 36 + offset;
 		}
 
 		public CultivationTweaks(bool defaultEnabled) : base(defaultEnabled)
@@ -79,11 +79,11 @@ namespace ACS_Yoda_Tweaks
 			[HarmonyPatch(typeof(ToilAbsorbLing), "OnStepToil")]
 			public static void AutoCancelMeditation(ToilAbsorbLing __instance, float dt, KStateQUnit unit, MagicDef ___magic)
 			{
-				if (!_info.Enabled) 
+				if (!_info.Enabled)
 					return;
 
 				var npc = __instance.npc;
-				if (!npc.IsPlayerThing || ___magic?.Name != "ClosedDoor" || npc.GongKind == g_emGongKind.God || npc.GongKind == g_emGongKind.Body)
+				if (!npc.IsPlayerThing || ___magic?.Name != "ClosedDoor" || npc.GongKind != g_emGongKind.Dao || npc.PropertyMgr.Practice.GongStateLevel == g_emGongStageLevel.God2)
 					return;
 
 				if (npc.Needs.GetNeedValue(g_emNeedType.MindState) < GetMinMindState(npc)
@@ -102,7 +102,7 @@ namespace ACS_Yoda_Tweaks
 				var npc = __instance.npc;
 
 				if (__instance.npc.PropertyMgr.Practice.PracticeMode != g_emPracticeBehaviourKind.None
-					|| NeedsRest(__instance.npc)  //cultivation fills sleep need
+					|| NeedsRest(__instance.npc, 10)  //cultivation fills sleep need
 					|| npc.PropertyMgr.Practice.GongStateLevel >= g_emGongStageLevel.God2)
 					return;
 
