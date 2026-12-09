@@ -4,15 +4,23 @@ Application restart required after enabling this mod! <br/>
 Can be added/removed from ongoing saves.
 
 ### Fixes
-* Spirit Animal now generates Leisure when performing any Playing actions or interactions with Disciples.
-* Artifact Crafting message will not be removed when the Artifact is hauled
-* Outers will now search for training Dummies more diligently. 
-* Tier 9+ clothing will be ignored when mindful dressing is active.
-* Ingame Copy function (see Hotkeys) will now place the selected building and material in your hand. 
-* ESC -> Difficulty -> Environment; now shows the correct map seed
-* Universe Storage now shows items after opening
-* Universe Storage search is now case-insensitive
+* Spirit Animal generates Leisure when performing any Playing actions or interactions with Disciples.
+* Artifact Crafting message is not removed when the Artifact is hauled
+* Outers search for training Dummies more diligently. 
+* Tier 9+ clothing is ignored when mindful dressing is active.
+* Ingame Copy function (see Hotkeys) places the selected building and material in your hand. 
+* ESC -> Difficulty -> Environment; shows the correct map seed
+* Universe Storage shows items after opening
+* Universe Storage search is case-insensitive
 * Mindful dressing now clothes naked disciples
+
+### UI Improvements 
+* Many Windows have their Input fields automatically focused
+* Searching case-insensitive (Manual pavillion, Universe, Search Panel) 
+* Manual Pavillion and Mini-Universe perform the search while typing 
+* Items in Mini-Universe can be removed via shift+click (all), ctrl+click (10), alt+click (1)
+* On Adventures with a single Disciple interactions will skip the character selection prompt
+* Animal thoughts now sorted by Type → Level → Name. Memorized shards use a bold font
 
 ### Default Features
 * **Handworking Station Priority** <br/> 
@@ -27,14 +35,7 @@ In the Search Panel, NPC's which still carry a Friendship manual have (秘籍) a
 Workers will prefer beds in rooms with multiple beds and vice versa. Rooms with a single bed will be named after their residents.
 * **Reactive Disciples*** <br/> 
 Many resumable Actvities (leisure, cultivation, hauling etc.) will immediately abort when receiving orders like equip, eat, talk or miracles<br/>
-* **UI Improvements** 
-<br/>- Many Windows have their Input fields automatically focused
-<br/>- Searching is now case-insensitive (Manual pavillion, Universe, Search Panel) 
-<br/>- Manual Pavillion and Mini-Universe will perform the search while typing 
-<br/>- Items in Mini-Universe can be removed via shift+click (all), ctrl+click (10), alt+click (1)
-<br/>- On Adventures with a single Disciple interactions will skip the character selection prompt
-<br/>- Animal thoughts are now sorted by Type → Level → Name. Memorized shards use a bold font
-* **(Beta) Meditation and Cultivation Tweaks** *<br/>
+* **Meditation and Cultivation Tweaks** *<br/>
 Meditation now counts for Spirit Root Sympathy. <br/>
 Meditation is automatically cancelled upon dropping to 50 Mental State or less <br/>
 Inners on a balanced cultivation plan maintain at least 50 mental state with fun activities.<br/>
