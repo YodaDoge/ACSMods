@@ -90,8 +90,8 @@ namespace ACS_Yoda_Tweaks
 			{
 				if (lbl != null)
 				{
-					lbl.text = _info.Enabled ? _text : string.Empty;
-					lbl.tooltips = _info.Enabled ? _tooltip : string.Empty;
+					lbl.text = _info.Enabled && OnSchoolMap ? _text : string.Empty;
+					lbl.tooltips = _info.Enabled && OnSchoolMap ? _tooltip : string.Empty;
 				}
 			}
 
@@ -127,7 +127,7 @@ namespace ACS_Yoda_Tweaks
 			[HarmonyPatch(typeof(NpcPractice), nameof(NpcPractice.GetTreeExpNeed), new System.Type[] { typeof(int), typeof(int) })]
 			public static bool GetTreeExpNeed(NpcPractice __instance, int dif, int yinyang, ref float __result)
 			{
-				if (!_info.Enabled)
+				if (!_info.Enabled || !OnSchoolMap)
 					return true;
 				try
 				{
