@@ -17,7 +17,7 @@ namespace ACS_Yoda_Tweaks
 	public class SimulateAttainmentModifiers : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("SimulateAttainmentModifiers", "Simulate -Attainment Gear on XP consumption", false);
+		private static Meta _info = new Meta("SimulateAttainmentModifiers", "Simulate Attainment Gear on XP consumption", false);
 		public SimulateAttainmentModifiers(bool defaultEnabled) : base(defaultEnabled)
 		{
 		}
@@ -51,7 +51,7 @@ namespace ACS_Yoda_Tweaks
 			}
 		}
 
-		private static string FormatString = "{0} Attainment simulated";
+		private static string FormatString = "{0} Attainment gear found";
 		private static string _text;
 		private static string _tooltip;
 

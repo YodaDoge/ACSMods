@@ -4,17 +4,39 @@ Can be added/removed from ongoing saves.
 SourceCode and Readme: [url]https://github.com/YodaDoge/ACSMods/[/url]
 [h2]Fixes[/h2]
 [list]
-[*]Spirit Animal now generates Leisure when performing any Playing actions or interactions with Disciples.
-[*]Artifact Crafting message is not removed when the Artifact is hauled
-[*]Outers search for training Dummies more diligently. 
-[*]Tier 9+ clothing is ignored when mindful dressing is active.
-[*]Ingame Copy function (see Hotkeys) now places the selected building and material in your hand. 
-[*]ESC -> Difficulty -> Environment; now shows the correct map seed
-[*]Universe Storage now shows items after opening
-[*]Many search operations are no longer case-sensitive
-[*]Mindful dressing now clothes naked disciples, even when their temperature range is met
-[*]Disciples which cannot do adventures, due to pending Tribulation, are no longer selectable for adventures
-[*]An alert is shown once shapeshifting tribulation has 100 seconds left
+[*] Spirit Animal generates Leisure when performing any Playing actions or interacting with Disciples.
+[*] Artifact Crafting message is no longer removed when the Artifact is hauled.
+[*] Outers search for training Dummies more diligently.
+[*] Tier 9+ clothing is ignored when mindful dressing is active.
+[*] Ingame Copy function (see Hotkeys) places the selected building and material in your hand.
+[*] ESC -> Difficulty -> Environment now shows the correct map seed.
+[*] Universe Storage now displays items after opening.
+[*] Mindful dressing now clothes naked Disciples.
+[*] Disciples who cannot go on adventures due to pending Tribulations are no longer selectable.
+[*] Fixed a rare case where possessed or converted NPCs would still leave the map and sect.
+[*] Sub-spirit attachment now correctly accounts for the elemental affinities of cultivators and items.
+[/list]
+
+[h2]UI Improvements[/h2]
+[list]
+[*] Many windows now automatically focus their input fields.
+[*] Search is now case-insensitive (Manual Pavilion, Universe, Search Panel).
+[*] Manual Pavilion and Mini-Universe now search while typing.
+[*] Items in Mini-Universe can be removed via Shift+Click (all), Ctrl+Click (10), or Alt+Click (1).
+[*] On adventures with a single Disciple, interactions now skip the character selection prompt.
+[*] Animal thoughts are now sorted by Type → Level → Name. Memorized shards are displayed in bold.
+[*] Removed the two-second lockdown of Disciples after returning from an adventure.
+[*] Mentor Teach now allows up to 30 manuals at once (vanilla: 10).
+[*] Added a branch dropdown for Disciples.
+[*] Adventure repeats can now be removed via Ctrl+Click on the Recall button.
+[*] Adjusted various map texts for better readability.
+[*] Multiple NPCs can now be selected when ordering them to consume an item.
+[*] NPC selection when consuming Enlightening Pills now includes unenlightened tame animals.
+[*] Roaming tame animals are now marked when assigning a pasture.
+[*] Increased the area of effect of NPC Spells/Miracles.
+[*] The Thought Shards window of Yaogui is now large enough to display all effects.
+[*] An alert is now displayed when 100 seconds remain before the Shapeshifting Tribulation.
+[*] Press Shift+T with a disciple selected to instruct their mentor to teach
 [/list]
 
 [h2]Default Features[/h2]
@@ -31,30 +53,20 @@ In the Search Panel, NPC's which still carry a Friendship manual have (秘籍) a
 Workers prefer beds in rooms with multiple beds and vice versa. Rooms with a single bed are named after their residents.
 [*][b]Reactive Disciples[/b] *
 Many resumable Actvities (leisure, cultivation, hauling etc.) are immediately interrupted when receiving new orders e.g. equip, eat, talk or miracles
-[*][b]World Map[/b]
-Disciples can be stopped from repeating their adventure via Ctrl+Click on the recall button. 
-Disciple Names in the List are bigger sized
-[*][b]UI Improvements[/b] 
-- Many Windows have their Input fields focused initially
-- Searching is now case-insensitive (Manual pavillion, Universe, Search Panel) 
-- Manual Pavillion and Mini-Universe perform their search while typing 
-- Items in Mini-Universe can be removed via shift+click (all), ctrl+click (10), alt+click (1)
-- On Adventures with a single Disciple, interactions skip the character selection prompt
-- Animal thoughts are now sorted by Type → Level → Name. Memorized shards use a bold font
-- Spirit Fly toggles when a spirit contract is equipped, based on its speed compared to the disciple
-- Dropdown on Disciples Panel to see/change their assigned Branch
-- Shift+T with a disciple selected instructs their mentor to teach
 [*][b]Rightclick Support[/b] *
-On sect map use rightclick to:
 - Assign Beds/Cushions/Altars
 - Talk to visitors
 - Equip Items
 - Learn from Manual Pavillions
+[*][b]Miracle Overview[/b]
+Bottom left you find an additional Miracle button <br/>
+All learned miracles can be searched and cast directly from this window. <br/>
+Never scramble to find the right inner for your remolding or refinement ever again.
 [*][b]Meditation and Cultivation Tweaks[/b] [i]*[/i]
 Meditation uses Spirit Root Sympathy. 
 Meditation is cancelled upon dropping to 50 Mental State or less 
-Inners on a balanced cultivation plan maintain at least 50 mental state with fun activities.
-They cultivate until they reach a bottleneck; afterwards, they switch to practicing for XP and Qi-regen. 
+Inners on a balanced cultivation plan maintain at least 50 mental state via leisure.
+Inners cultivate cultivate up to their bottleneck; afterwards, they switch to practicing for XP and Qi-regen. 
 Meditation is automatically used when available.
 Standard Bottlenecks (no GC, Adventure, Peon or any costs) are automatically attempted, if chance is >50%
 [b]Elysium Compatible[/b]: This logic is naturally bypassed if the Disciple is managed by Elysium
@@ -86,5 +98,12 @@ It will automatically handle thinking, memorizing, studying and forming thoughts
 [*][b]Immortal Save/Load[/b]
 [*][b]Show next policy event time[/b]
 [*][b]Auto Toggle Talisman[/b]
-Entering Breakthrough, Cultivation, Adventures or Fights will enable appropiate Talismans. 
+Entering Breakthrough, Cultivation, Adventures or Fights will enable appropiate Talismans.
+[*][b]No Click Social[/b]
+  Talking to an NPC instantly maxes favour and interrogates about all known NPC. 
+  Add "Drop Manual" button directly to the talk menu. 
+  Visitors have mood improvements as if five panacea were cast on them
+[*][b]Simulate Attainment Gear on XP consumption[/b]
+  XP consumption is reduced as if negative Attainment gear on the map were equipped. <br/> Just put your heavenshrouding Talisman on a display and never worry about (un-)equipping it again
+
 [/list]
