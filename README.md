@@ -12,7 +12,7 @@ Can be added/removed from ongoing saves.
 * ESC -> Difficulty -> Environment; shows the correct map seed
 * Universe Storage shows items after opening
 * Universe Storage search is case-insensitive
-* Mindful dressing now clothes naked disciples
+* Mindful dressing clothes naked disciples
 * Disciples which cannot do adventures, due to pending Tribulation, are no longer selectable for adventures
 * Fix rare case where posessed or converted npc would still leave the map and sect
 * Sub spirit attachment correctly account for the cultivators and items element
@@ -23,7 +23,7 @@ Can be added/removed from ongoing saves.
 * Manual Pavillion and Mini-Universe perform the search while typing 
 * Items in Mini-Universe can be removed via shift+click (all), ctrl+click (10), alt+click (1)
 * On Adventures with a single Disciple, interactions will skip the character selection prompt
-* Animal thoughts now sorted by Type → Level → Name. Memorized shards use a bold font
+* Animal thoughts sorted by Type → Level → Name. Memorized shards use a bold font
 * Removed two second lockdown of disciple after returning from adventure
 * Mentor teach allows up to 30 manuals in one go (vanilla: 10)
 * Branch dropdown for disciples
@@ -32,7 +32,7 @@ Can be added/removed from ongoing saves.
 * Multiple NPC can be selected when ordering to eat a consumable
 * NPC selection when eating Enlightening Pills shows unenlightened tame animals
 * Roaming tame Animals are marked when assigning a pasture
-* Spell/Miracle area of NPCs is now bigger
+* Spell/Miracle UI-Area of NPCs is bigger
 * Thought shards window of Yaogiu is now big enough to display all effects
 * An alert is shown once shapeshifting tribulation has 100 seconds left
 * Press Shift+T with a disciple selected to instruct their mentor to teach

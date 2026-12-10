@@ -70,7 +70,7 @@ namespace ACS_Yoda_Tweaks
 			[HarmonyPostfix]
 			[HarmonyPatch(typeof(JobBrokenNeck), "OnLeaveJob")]
 			[HarmonyPatch(typeof(JobAbsorbLing), "OnLeaveJob")]
-			public static void OnLeaveBreakthrough(JobBase __instance, KStateQUnit unit)
+			public static void OnLeaveBreakthrough(JobBase __instance, KStateQUnit unit) //why?
 			{
 				__instance.Worker.JumpOutFromBuilding(true);
 			}
@@ -90,6 +90,26 @@ namespace ACS_Yoda_Tweaks
 								|| npc.PropertyMgr.Practice.TouchNeck)
 				{
 					CancelMeditation(npc);
+				}
+			}
+
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(ToilPracticeSkill), "OnStepToil")]
+			public static void CancelPracticeForBreakthrough(ToilPracticeSkill __instance, float dt, KStateQUnit unit)
+			{
+				if (!_info.Enabled)
+					return;
+				var npc = __instance.npc;
+				if (__instance.npc.PropertyMgr.Practice.PracticeMode != g_emPracticeBehaviourKind.None
+					|| npc.PropertyMgr.Practice.GongStateLevel >= g_emGongStageLevel.God2)
+					return;
+
+				if(__instance.npc.PropertyMgr.Practice.TouchNeck
+					&& HasManaForNeck(npc)
+					&& IsFreeChanceNeck(__instance.npc.PropertyMgr.Practice.CurNeck))
+				{
+					npc.JumpOutFromBuilding(true);
+					__instance.npc.JobEngine.InterruptJob(forceSuccess: true);
 				}
 			}
 

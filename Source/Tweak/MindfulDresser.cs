@@ -162,9 +162,11 @@ public class MindfulDresser : Mod
 			{
 				if (LookForTool(me, "Item_SmallBell"))
 					return;
-
 				if (LookForTool(me, "Item_Handkerchief"))
 					return;
+				if (LookForTool(me, "Item_Bracelet"))
+					return;
+
 
 				//TODO: Scraper/facemask if appropiate job is assigned
 				int maxActiveFu = Talisman.GetMaxActiveFu(me);
@@ -194,8 +196,6 @@ public class MindfulDresser : Mod
 				if (LookForTool(me, "Item_SmallBell"))
 					return;
 				if (LookForTool(me, "Item_PerfumeBag"))
-					return;
-				if (LookForTool(me, "Item_Bracelet"))
 					return;
 			}
 			lastCheckDict[me] = World.Instance.TolSecond;

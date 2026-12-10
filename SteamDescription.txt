@@ -9,33 +9,33 @@ SourceCode and Readme: [url]https://github.com/YodaDoge/ACSMods/[/url]
 [*] Outers search for training Dummies more diligently.
 [*] Tier 9+ clothing is ignored when mindful dressing is active.
 [*] Ingame Copy function (see Hotkeys) places the selected building and material in your hand.
-[*] ESC -> Difficulty -> Environment now shows the correct map seed.
-[*] Universe Storage now displays items after opening.
-[*] Mindful dressing now clothes naked Disciples.
+[*] ESC -> Difficulty -> Environment shows the correct map seed.
+[*] Universe Storage displays items after opening.
+[*] Mindful dressing clothes naked Disciples.
 [*] Disciples who cannot go on adventures due to pending Tribulations are no longer selectable.
 [*] Fixed a rare case where possessed or converted NPCs would still leave the map and sect.
-[*] Sub-spirit attachment now correctly accounts for the elemental affinities of cultivators and items.
+[*] Sub-spirit attachment correctly accounts for the elemental affinities of cultivators and items.
 [/list]
 
 [h2]UI Improvements[/h2]
 [list]
-[*] Many windows now automatically focus their input fields.
-[*] Search is now case-insensitive (Manual Pavilion, Universe, Search Panel).
-[*] Manual Pavilion and Mini-Universe now search while typing.
+[*] Many windows automatically focus their input fields.
+[*] Search is case-insensitive (Manual Pavilion, Universe, Search Panel).
+[*] Manual Pavilion and Mini-Universe search while typing.
 [*] Items in Mini-Universe can be removed via Shift+Click (all), Ctrl+Click (10), or Alt+Click (1).
-[*] On adventures with a single Disciple, interactions now skip the character selection prompt.
-[*] Animal thoughts are now sorted by Type → Level → Name. Memorized shards are displayed in bold.
+[*] On adventures with a single Disciple, interactions skip the character selection prompt.
+[*] Animal thoughts are sorted by Type → Level → Name. Memorized shards are displayed in bold.
 [*] Removed the two-second lockdown of Disciples after returning from an adventure.
-[*] Mentor Teach now allows up to 30 manuals at once (vanilla: 10).
+[*] Mentor Teach allows up to 30 manuals at once (vanilla: 10).
 [*] Added a branch dropdown for Disciples.
-[*] Adventure repeats can now be removed via Ctrl+Click on the Recall button.
+[*] Adventure repeats can be removed via Ctrl+Click on the Recall button.
 [*] Adjusted various map texts for better readability.
-[*] Multiple NPCs can now be selected when ordering them to consume an item.
-[*] NPC selection when consuming Enlightening Pills now includes unenlightened tame animals.
-[*] Roaming tame animals are now marked when assigning a pasture.
-[*] Increased the area of effect of NPC Spells/Miracles.
-[*] The Thought Shards window of Yaogui is now large enough to display all effects.
-[*] An alert is now displayed when 100 seconds remain before the Shapeshifting Tribulation.
+[*] Multiple NPCs can be selected when ordering to consume an item.
+[*] NPC selection when consuming Enlightening Pills includes unenlightened tame animals.
+[*] Roaming tame animals are  marked when assigning a pasture.
+[*] Increased the UI-Area of NPC Spells/Miracles.
+[*] The Thought Shards window of Yaogui is large enough to display all effects.
+[*] An alert is displayed when 100 seconds remain before the Shapeshifting Tribulation.
 [*] Press Shift+T with a disciple selected to instruct their mentor to teach
 [/list]
 

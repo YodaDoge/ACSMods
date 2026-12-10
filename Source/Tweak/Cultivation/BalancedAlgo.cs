@@ -40,6 +40,15 @@ namespace ACS_Yoda_Tweaks
 			return false;
 		}
 
+		protected static bool HasManaForNeck(Npc npc)
+		{
+			return npc.PropertyMgr.Practice.CheckResource(g_emPracticeResourceType.Ling, npc.MaxLing * 0.992f);
+		}
+
+		protected static bool IsFreeChanceNeck(GongStageNeck neck)
+		{
+			return neck.Kind == g_emGongBottleNeckType.Chance && neck.ResourceCost?.Any(x => x.kind != g_emPracticeResourceType.Ling) == false && neck.ItemCost?.Any() == false;
+		}
 
 		[HarmonyPatch]
 		public static partial class Patch
@@ -87,8 +96,8 @@ namespace ACS_Yoda_Tweaks
 						if (npc.PropertyMgr.Practice.TouchNeck)
 						{
 							var neck = npc.PropertyMgr.Practice.CurNeck;
-							bool isFreeChanceNeck = neck.Kind == g_emGongBottleNeckType.Chance && neck.ResourceCost?.Any(x => x.kind != g_emPracticeResourceType.Ling) == false && neck.ItemCost?.Any() == false;
-							bool hasMana = npc.PropertyMgr.Practice.CheckResource(g_emPracticeResourceType.Ling, npc.MaxLing * 0.992f);
+							bool isFreeChanceNeck = IsFreeChanceNeck(neck);
+							bool hasMana = HasManaForNeck(npc);
 
 							if (isFreeChanceNeck && hasMana && npc.MyPractice != null)
 							{
@@ -139,6 +148,8 @@ namespace ACS_Yoda_Tweaks
 				return true;
 
 			}
+
+
 
 			public static bool ShouldDoFun(Npc npc)
 			{
