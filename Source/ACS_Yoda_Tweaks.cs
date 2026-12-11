@@ -56,7 +56,7 @@ namespace ACS_Yoda_Tweaks
 		};
 
 		private const string ConfigName = "ACS_Yoda_Tweaks";
-		public static bool IsYodaMachine =>  Environment.MachineName == "YODADOGE";
+		public static bool IsYodaMachine => Environment.MachineName == "YODADOGE";
 		public static string ModName = "Yoda's Tweaks and Fixes";
 		public static string RootWorkshopUrl = @"https://steamcommunity.com/sharedfiles/filedetails/?id=";
 		public static string HarmonyConflictReadme = @"https://github.com/YodaDoge/ACSMods?tab=readme-ov-file#harmony-warning";
@@ -204,6 +204,7 @@ namespace ACS_Yoda_Tweaks
 				{
 					var pnl = Wnd_GameMain.Instance.PanelThingInfo;
 					var thing = UILogicMode_Select.Instance.CurSelectThing;
+
 					if (thing != null)
 					{
 						if (thing is Npc npc)
@@ -216,11 +217,12 @@ namespace ACS_Yoda_Tweaks
 						}
 					}
 				}
-
-
 				if (gButton.name == "pause" && UnityEngine.Input.GetKey(KeyCode.LeftControl))
 				{
 					ShowLog();
+					//AddLog($"avg {(double)Unfinished.w.Elapsed.TotalMilliseconds / Unfinished.calls:F3} ms, {Unfinished.calls} calls, {Unfinished.Uses} things removed");
+					//Unfinished.w.Reset();
+					//Unfinished.calls = 0;
 				}
 			}
 		}
