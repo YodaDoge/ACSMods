@@ -171,7 +171,7 @@ namespace ACS_Yoda_Tweaks
 				}
 			}
 
-			static string[] mods = new string[4] ;
+			static string[] mods = new string[4];
 			private static int FindAttainmentItems(Npc npc)
 			{
 				mods[1] = mods[2] = mods[3] = null;

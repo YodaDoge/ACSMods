@@ -16,9 +16,10 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>false</DebugSymbols>
     <DebugType>none</DebugType>
-    <Optimize>false</Optimize>
+    <Optimize>true</Optimize>
     <OutputPath>..\..\..\..\..\Program Files %28x86%29\Steam\steamapps\common\AmazingCultivationSimulator\Mods\ACS_Yoda_Tweaks\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DefineConstants>
+    </DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>5</WarningLevel>
     <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
@@ -89,6 +90,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Extensions.cs" />
+    <Compile Include="Features\DisableAnimalToMonster.cs" />
     <Compile Include="Features\MiracleMaster.cs" />
     <Compile Include="Features\MiracleMasterPanel.cs" />
     <Compile Include="Features\NoClickSocial.cs" />
@@ -141,7 +143,7 @@
     <Compile Include="UI\A2H_SortOrder.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Fixes\ShowArtifactCraftingResult.cs" />
-    <Compile Include="Unfinished.cs" />
+    <Compile Include="PerformancePatch.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\README.md">

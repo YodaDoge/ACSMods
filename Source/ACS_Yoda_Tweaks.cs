@@ -10,10 +10,9 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using XiaWorld;
 using static ACS_Yoda_Tweaks.Mod;
-using static CSCallLua;
-using static System.Net.WebRequestMethods;
 
 namespace ACS_Yoda_Tweaks
 {
@@ -43,6 +42,7 @@ namespace ACS_Yoda_Tweaks
 			new AutoTalismanToggle(false).Info,
 			new AmbientLightMod(false).Info,
 			new MasterNoBreakGuard(false).Info,
+			new DisableAnimalToMonster(false).Info,
 			new ShowManual(false).Info,
 			new ImmortalSaveLoad(false).Info,
 			new Everywhere(false).Info,
@@ -50,6 +50,7 @@ namespace ACS_Yoda_Tweaks
 			new OneClickInterrogate(false).Info,
 			new FogRemover(false).Info,
 			new EmptyPrio(false).Info,
+			new PerformanceMod(false).Info,
 			new PolicyEventTimer(false).Info,
 			new SmeltManual(false).Info,
 			new SimulateAttainmentModifiers(false).Info,
@@ -217,13 +218,42 @@ namespace ACS_Yoda_Tweaks
 						}
 					}
 				}
+				if (gButton.name == "pause" && UnityEngine.Input.GetKey(KeyCode.LeftShift))
+					LogAllBehaviours();
+
 				if (gButton.name == "pause" && UnityEngine.Input.GetKey(KeyCode.LeftControl))
 				{
-					ShowLog();
-					//AddLog($"avg {(double)Unfinished.w.Elapsed.TotalMilliseconds / Unfinished.calls:F3} ms, {Unfinished.calls} calls, {Unfinished.Uses} things removed");
-					//Unfinished.w.Reset();
-					//Unfinished.calls = 0;
+					try
+					{
+						ShowLog();
+					}
+					catch (Exception ex)
+					{
+						ShowLog(ex.ToString());
+					}
+					//var key = GridMgr.Inst.Pos2Grid(new Vector3(1, 1, 0));
+					//var t = World.Instance.map.Things.GetThingsAtGrid(key);
+					//AddLog($"t at key{key} c: {t?.Count}");
+
+					//PerformanceMod.PerformancePatch.Log();
 				}
+			}
+
+			private static void LogAllBehaviours()
+			{
+				List<MonoBehaviour> addToList = new List<MonoBehaviour>();
+				for (int i = 0; i < SceneManager.sceneCount; i++)
+				{
+					foreach (var gameObject in SceneManager.GetSceneAt(i).GetRootGameObjects())
+					{
+						addToList.AddRange(gameObject.GetComponentsInChildren<MonoBehaviour>(false));
+					}
+				}
+
+				string str = $"Total Behaviours {addToList.Count} \n";
+				var grouped = addToList.GroupBy(x => x.GetType()).OrderBy(x => x.Count()).ToList();
+				grouped.ForEach(x => str += $"{x.Key.Name} {x.Count()}\n");
+				AddLog(str);
 			}
 		}
 	}

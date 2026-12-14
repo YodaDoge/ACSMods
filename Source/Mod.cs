@@ -21,7 +21,7 @@ namespace ACS_Yoda_Tweaks
 
 		public static void ShowMessage(string message, string title = null) => ACS_Yoda_Tweaks.ShowMessage(message);
 
-		private const int LogLength = 20;
+		private const int LogLength = 30;
 		private static Queue<string> Log = new Queue<string>();
 
 		public static void AddLog(string msg, params object[] fmt) => AddLog(string.Format(msg, fmt));

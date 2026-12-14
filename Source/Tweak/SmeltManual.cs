@@ -19,19 +19,15 @@ public class SmeltManual : Mod
 	[HarmonyPatch]
 	public static class SmeltManualPatch
 	{
-		[HarmonyPrefix]
+		[HarmonyPostfix]
 		[HarmonyPatch(typeof(JobCangJingGe), "OnLeaveJob")]
-		public static void Prefix(JobCangJingGe __instance, KStateQUnit unit)
+		public static void MeltWhenDone(JobCangJingGe __instance, KStateQUnit unit)
 		{
 			if (!_info.Enabled) 
 				return;
 
-			if (!unit.IsFinished)
-				return;
-			var itm = __instance.Worker.PutDownItem();
-			if (itm == null)
-				return;
-
+			var itemId = (__instance.CMD as CommandCangJingGe).itemid;
+			var itm = ThingMgr.Instance.FindThingByID(itemId) as ItemThing;
 			CommandMgr.Instance.AddCommand("Melting", itm);
 		}
 	}

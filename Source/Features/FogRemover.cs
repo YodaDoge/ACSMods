@@ -1,4 +1,5 @@
-﻿using HarmonyLib;
+﻿using FoW;
+using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -37,6 +38,15 @@ namespace ACS_Yoda_Tweaks
 				revealedMap  = World.Instance.map;
 				World.Instance.map.SetNoFog();
 				MapRender.Instance.Fog.clearFog = true;
+			}
+
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(FogOfWar), "Start")]
+			public static void AutoFog(FogOfWar __instance)
+			{
+				if (IsYodaMachine)
+					__instance.multithreaded = false;
+				__instance.multithreaded = !_info.Enabled; //disable multithread in start. not big impract but should prevent thread creation
 			}
 		}
 	}

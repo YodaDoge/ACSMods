@@ -18,8 +18,6 @@ public class NoClickSocial : Mod
 
 	public NoClickSocial(bool defaultEnabled) : base(defaultEnabled)
 	{
-		if (IsYodaMachine)
-			_info.Enabled = true;
 	}
 
 	[HarmonyPatch]
