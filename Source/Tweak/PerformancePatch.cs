@@ -20,22 +20,65 @@ namespace ACS_Yoda_Tweaks
 
 		private const int OneYear = 600 * 112;
 		private const int RemovalInterval = OneYear / 2;
-		public static float LastCull = 0;
+		public static int LastCull = 0;
 
 		public PerformanceMod(bool defaultEnabled) : base(defaultEnabled)
 		{
 		}
 
-		private const string LastCallSaveName = "_LastCull";
+		private const string LastCullKey = "LastCull";
 
 		internal static void Save()
 		{
-			MLLMain.AddOrOverWriteSave(_info.Name + LastCallSaveName, LastCull);
+			MyConfig.Put(LastCullKey, LastCull);
 		}
 
 		internal static void Load()
 		{
-			LastCull = MLLMain.GetSaveOrDefault<float>(_info.Name + LastCallSaveName);
+			LastCull = MyConfig.MyPayload.ContainsKey(LastCullKey) ? (int)MyConfig.MyPayload[LastCullKey] : 0;
+		}
+
+		private static string CleanMsgConfig = "CleanMessagesOnLoad";
+
+		public static void CullSave()
+		{
+			try
+			{
+				int ghostItems = 0;
+
+				var itemThings = ThingMgr.Instance.GetThingList(g_emThingType.Item);
+				HashSet<ItemThing> toDelete = new HashSet<ItemThing>();
+				foreach (ItemThing item in itemThings)
+				{
+					var val = item.Key + item.InWhoseBag + item.InWhoseHand + item.EquipByWho;
+					if (val == 0)
+					{
+						ThingMgr.Instance.RemoveThing(item, true);
+						ghostItems++;
+					}
+				}
+
+				int ghostNpc = 0;
+				var npcs = ThingMgr.Instance.GetThingList(g_emThingType.Npc);
+				foreach (Npc npc in npcs)
+				{
+					if (npc.Key == 0 && npc.IsAlive == false)
+					{
+						ThingMgr.Instance.RemoveThing(npc, true, true);
+						ghostNpc++;
+					}
+				}
+
+				if (IsYodaMachine)
+					ShowMessage($"Old data removed: {ghostItems} items {ghostNpc} npc");
+
+				MyConfig.Put(CleanMsgConfig, true);
+				MyConfig.Save();
+			}
+			catch (Exception ex)
+			{
+				ShowMessage(ex);
+			}
 		}
 
 		[HarmonyPatch]
@@ -44,66 +87,31 @@ namespace ACS_Yoda_Tweaks
 			public static Stopwatch w = new Stopwatch();
 			public static int calls;
 			public static Stopwatch total = new Stopwatch();
-
 			//WeatherMapData.Update 0.15 MS/sec
 			//[HarmonyPatch(typeof(MainManager), "Step")] ~1ms/call  30ms/sec
 			// PlacesMgr = 0.1 ms/sec
 			// MapStoryMgr 0.1 ms/sec
 			// WarehouseMgr = default Throttled
 			// WorldMgr = ms/call 0.159 cpu ms/sec: 4.815
+
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(ThingMgr), "GetSaveData")]
 			[HarmonyPatch(typeof(CommandMgr), "GetSaveData")]
 			public static void CullSave(MainManager __instance)
 			{
+				MyConfig.Save();
 				if (!_info.Enabled || World.Instance == null || GameMain.Instance == null)
 					return;
 
 				if (LastCull > World.Instance.TolSecond - RemovalInterval)
 					return;
-				LastCull = World.Instance.TolSecond;
-				try
-				{
-					int ghostItems = 0;
-
-					var itemThings = ThingMgr.Instance.GetThingList(g_emThingType.Item);
-					HashSet<ItemThing> toDelete = new HashSet<ItemThing>();
-					foreach (ItemThing item in itemThings)
-					{
-						var val = item.Key + item.InWhoseBag + item.InWhoseHand + item.EquipByWho;
-						if (val == 0)
-						{
-							ThingMgr.Instance.RemoveThing(item, true);
-							ghostItems++;
-						}
-					}
-
-					int ghostNpc = 0;
-					var npcs = ThingMgr.Instance.GetThingList(g_emThingType.Npc);
-					foreach (Npc npc in npcs)
-					{
-						if (npc.Key == 0 && npc.IsAlive == false)
-						{
-							ThingMgr.Instance.RemoveThing(npc, true, true);
-							ghostNpc++;
-						}
-					}
-
-					if (IsYodaMachine)
-						ShowMessage($"Old data removed: {ghostItems} items {ghostNpc} npc");
-
-					MyConfig.Put(CleanMsgConfig, true);
-					MyConfig.Save();
-				}
-				catch (Exception ex)
-				{
-					ShowMessage(ex);
-				}
+				LastCull = (int)World.Instance.TolSecond;
+				PerformanceMod.CullSave();
 			}
 
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(MessageMgr), "Load")]
-			public static void Load(SL_GAME Sdata)
+			public static void RemoveOldMessages(SL_GAME Sdata)
 			{
 				try
 				{
@@ -111,6 +119,7 @@ namespace ACS_Yoda_Tweaks
 					{
 						float tooOld = World.Instance.TolSecond - RemovalInterval;
 						int removed = Sdata.NMsg.data.RemoveAll(x => x._Time < tooOld);
+						AddLog("removed old messages " + removed);
 						MyConfig.MyPayload.Remove(CleanMsgConfig);
 						MyConfig.Save();
 					}
@@ -120,8 +129,6 @@ namespace ACS_Yoda_Tweaks
 					ShowMessage(ex);
 				}
 			}
-
-			private static string CleanMsgConfig = "CleanMessagesOnLoad";
 
 			public static void Log()
 			{

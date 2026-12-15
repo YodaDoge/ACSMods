@@ -93,7 +93,7 @@ namespace ACS_Yoda_Tweaks
 					}
 				}
 				if (gButton.name == "pause" && UnityEngine.Input.GetKey(KeyCode.LeftShift))
-					LogCOmmands();
+					PerformanceMod.CullSave();
 
 				if (gButton.name == "pause" && UnityEngine.Input.GetKey(KeyCode.LeftControl))
 				{
