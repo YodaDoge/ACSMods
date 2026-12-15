@@ -117,7 +117,7 @@ namespace ACS_Yoda_Tweaks
 				{
 					if (MyConfig.MyPayload.ContainsKey(CleanMsgConfig))
 					{
-						float tooOld = World.Instance.TolSecond - RemovalInterval;
+						float tooOld = World.Instance.TolSecond - (OneYear + (RemovalInterval / 2));
 						int removed = Sdata.NMsg.data.RemoveAll(x => x._Time < tooOld);
 						AddLog("removed old messages " + removed);
 						MyConfig.MyPayload.Remove(CleanMsgConfig);
