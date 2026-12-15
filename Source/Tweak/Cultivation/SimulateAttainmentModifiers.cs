@@ -5,7 +5,9 @@ using Steamworks;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Cache;
 using System.Net.Mail;
+using System.Security;
 using UnityEngine;
 using WebSocketSharp;
 using XiaWorld;
@@ -20,6 +22,22 @@ namespace ACS_Yoda_Tweaks
 		private static Meta _info = new Meta("SimulateAttainmentModifiers", "Simulate Attainment Gear on XP consumption", false);
 		public SimulateAttainmentModifiers(bool defaultEnabled) : base(defaultEnabled)
 		{
+			_searchCache = new Dictionary<string, KeyValuePair<float, bool>>();
+		}
+
+		private static Dictionary<string, KeyValuePair<float, bool>> _searchCache = new Dictionary<string, KeyValuePair<float, bool>>();
+
+		private const float CacheDuration = 2;
+		public static bool HasThing(string name)
+		{
+			if (_searchCache.TryGetValue(name, out var cache))
+			{
+				if (cache.Key > World.Instance.TolSecond)
+					return cache.Value;
+			}
+			var result = FindThingAnywhere(name).Any();
+			_searchCache[name] = new KeyValuePair<float, bool>(World.Instance.TolSecond+ CacheDuration, result);
+			return result;
 		}
 
 		protected static IEnumerable<ItemThing> FindThingAnywhere(string name, string spellName = null)
@@ -178,13 +196,13 @@ namespace ACS_Yoda_Tweaks
 				int itemMods = 0;
 				if (npc.Sex == g_emNpcSex.Male)
 				{
-					if (FindThingAnywhere("Item_SP_Clothes4").Any()) // Shroud tunic
+					if (HasThing("Item_SP_Clothes4")) // Shroud tunic
 					{
 						itemMods -= 8;
 						mods[2]= "-8 Shroud Tunic";
 					}
 
-					if (FindThingAnywhere("Item_SP_Trousers4").Any()) // Shroud pants
+					if (HasThing("Item_SP_Trousers4")) // Shroud pants
 					{
 						itemMods -= 8;
 						mods[3]= "-8 Shroud Pants";
@@ -192,21 +210,20 @@ namespace ACS_Yoda_Tweaks
 				}
 				else
 				{
-					if (FindThingAnywhere("Item_SP_Clothes8").Any()) //Flow Tunic
+					if (HasThing("Item_SP_Clothes8")) //Flow Tunic
 					{
 						itemMods -= 8;
 						mods[2]= "-8 Flow Tunic";
 					}
 
-					if (FindThingAnywhere("Item_SP_Trousers8").Any()) //Flow pants
+					if (HasThing("Item_SP_Trousers8")) //Flow pants
 					{
 						itemMods -= 8;
 						mods[3]= "-8 Flow pants";
 					}
 				}
 
-				var seed = FindThingAnywhere("Item_Dan_LingYuanZhong"); //SpiritSeed
-				if (seed != null)
+				if (HasThing("Item_Dan_LingYuanZhong"))
 				{
 					itemMods -= 25;
 					mods[1] = "-25 Spirit Seed";
