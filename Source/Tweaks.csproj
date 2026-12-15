@@ -103,6 +103,7 @@
     <Compile Include="Tweak\Cultivation\SimulateAttainmentModifiers.cs" />
     <Compile Include="Tweak\Cultivation\Talisman.cs" />
     <Compile Include="Tweak\InMemoryLoad.cs" />
+    <Compile Include="Tweak\ShendaoTweak.cs" />
     <Compile Include="UI\BranchDropDown.cs" />
     <Compile Include="UI\RightClick.cs" />
     <Compile Include="UI\Misc.cs" />
