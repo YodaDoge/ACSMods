@@ -166,7 +166,7 @@ namespace ACS_Yoda_Tweaks
 			}
 
 
-			private static Throttle _tlT = new Throttle(1.34f);
+			private static Throttle _tlT = new Throttle(0.97f);
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(TongLingMgr), "Step")]
 			public static bool IncarnatedSpiritThrottle(ref float dt)
@@ -190,7 +190,7 @@ namespace ACS_Yoda_Tweaks
 				return _msgMgrT.Check(ref dt);
 			}
 
-			private static Throttle _cmdMgrT = new Throttle(1.1f);
+			private static Throttle _cmdMgrT = new Throttle(0.27f);
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(CommandMgr), "Step")] // 1ms/sec => 0.08 ms/sec
 			public static bool CmdThrottle(ref float dt)
@@ -199,7 +199,7 @@ namespace ACS_Yoda_Tweaks
 			}
 
 			//[HarmonyPatch(typeof(AreaMgr), "Step")] 1 ms/sec 30calls/sec => ~0.2 ms/sec
-			private static Throttle _areaThrottle = new Throttle(0.9f);
+			private static Throttle _areaThrottle = new Throttle(0.43f);
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(AreaMgr), "Step")]
 			public static bool ThrottleAreaMgr(ref float dt)
@@ -207,43 +207,23 @@ namespace ACS_Yoda_Tweaks
 				return _areaThrottle.Check(ref dt);
 			}
 
-			//[HarmonyPrefix]
-			//[HarmonyPatch(typeof(CommandMgr), "InitThread")]
-			//public static bool SingleThreadCommandMgr()
-			//{
-			//	return false;
-			//}
-
-			public static int LastNpc;
-
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(ThingMgr), "Render")]
 			public static bool PerformanceFIx(ThingMgr __instance, float dt)
 			{
-				if (_info.Enabled)
-					foreach (var keyValuePair in __instance.NpcList)
+				if (!_info.Enabled)
+					return true;
+
+				foreach (var keyValuePair in __instance.NpcList)
+				{
+					if (keyValuePair != null && keyValuePair.IsValid && keyValuePair.AtG &&
+					(!World.Instance.map.IsInDark(keyValuePair.Key)
+					|| keyValuePair.ThingType == g_emThingType.Npc && (keyValuePair.IsPlayerThing || keyValuePair.EnemyType == g_emEnemyType.Attacker)))
 					{
-						if (keyValuePair != null && keyValuePair.IsValid && keyValuePair.AtG &&
-						(!World.Instance.map.IsInDark(keyValuePair.Key)
-						|| keyValuePair.ThingType == g_emThingType.Npc && (keyValuePair.IsPlayerThing || keyValuePair.EnemyType == g_emEnemyType.Attacker)))
-						{
 
-							keyValuePair.Render(dt);
-						}
+						keyValuePair.Render(dt);
 					}
-
-				else
-					foreach (KeyValuePair<int, Thing> keyValuePair in __instance.m_mapThingbyID)
-					{
-						if (keyValuePair.Value != null && keyValuePair.Value.IsValid && keyValuePair.Value.AtG &&
-								(!World.Instance.map.IsInDark(keyValuePair.Value.Key)
-								|| keyValuePair.Value.ThingType == g_emThingType.Npc
-								&& (keyValuePair.Value.IsPlayerThing || (keyValuePair.Value as Npc).EnemyType == g_emEnemyType.Attacker)))
-						{
-
-							keyValuePair.Value.Render(dt);
-						}
-					}
+				}
 
 				return false;
 			}
