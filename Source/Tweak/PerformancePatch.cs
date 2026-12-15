@@ -1,21 +1,13 @@
-﻿using FoW;
-using HarmonyLib;
-using Light2D;
+﻿using HarmonyLib;
+using ModLoaderLite;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
-using System.Text;
-using Tutorial;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using XiaWorld;
 using XiaWorld.Fight;
-using XiaWorld.ThingStep;
-using XLuaTest;
-using static CSCallLua;
-using static XiaWorld.ThingsBag;
 
 namespace ACS_Yoda_Tweaks
 {
@@ -24,8 +16,23 @@ namespace ACS_Yoda_Tweaks
 		public override Meta Info => _info;
 		private static Meta _info = new Meta("PerformanceMod", "Performance Boost", false);
 
+		private const int OneYear = 600 * 112;
+		private const int RemovalInterval = OneYear / 2;
+		public static float LastCull = 0;
+
 		public PerformanceMod(bool defaultEnabled) : base(defaultEnabled)
 		{
+		}
+
+		private const string LastCallSaveName = "_LastCull";
+		internal static void Save()
+		{
+			MLLMain.AddOrOverWriteSave(_info.Name + LastCallSaveName, LastCull);
+		}
+
+		internal static void Load()
+		{
+			LastCull = MLLMain.GetSaveOrDefault<float>(_info.Name + LastCallSaveName);
 		}
 
 		[HarmonyPatch]
@@ -41,21 +48,57 @@ namespace ACS_Yoda_Tweaks
 			// MapStoryMgr 0.1 ms/sec
 			// WarehouseMgr = default Throttled
 			// WorldMgr = ms/call 0.159 cpu ms/sec: 4.815
-
 			[HarmonyPrefix]
-			[HarmonyPatch(typeof(GameMain), "Update")]
-			public static void Start()
+			[HarmonyPatch(typeof(ThingMgr), "GetSaveData")]
+			[HarmonyPatch(typeof(CommandMgr), "GetSaveData")]
+			[HarmonyPatch(typeof(MessageMgr), "GetSaveData")]
+			public static void CullSave(MainManager __instance)
 			{
-				w.Start();
-				total.Start();
-				calls++;
-			}
+				if (!_info.Enabled || World.Instance == null || GameMain.Instance == null)
+					return;
+				
+				if (LastCull > World.Instance.TolSecond - RemovalInterval)
+					return;
+				LastCull = World.Instance.TolSecond;
+				try
+				{
+					int ghostItems = 0;
 
-			[HarmonyPostfix]
-			[HarmonyPatch(typeof(GameMain), "Update")] // FindStorageSpace
-			public static void Stop()
-			{
-				w.Stop();
+					var itemThings = ThingMgr.Instance.GetThingList(g_emThingType.Item);
+					HashSet<ItemThing> toDelete = new HashSet<ItemThing>();
+					foreach (ItemThing item in itemThings)
+					{
+						var val = item.Key + item.InWhoseBag + item.InWhoseHand + item.EquipByWho;
+						if (val == 0)
+						{
+							ThingMgr.Instance.RemoveThing(item, true);
+							ghostItems++;
+						}
+					}
+
+					int ghostNpc = 0;
+					var npcs = ThingMgr.Instance.GetThingList(g_emThingType.Npc);
+					foreach (Npc npc in npcs)
+					{
+						if (npc.Key == 0 && npc.IsAlive == false)
+						{
+							ThingMgr.Instance.RemoveThing(npc, true, true);
+							ghostNpc++;
+						}
+					}
+
+					float tooOld = World.Instance.TolSecond - RemovalInterval;
+					var oldMsg = MessageMgr.Instance.m_mapLevelMsg.Where(x => x._Time < tooOld).ToList();
+					oldMsg.ForEach(x => MessageMgr.Instance.RemoveMessage(x));
+					int msgRemoved = oldMsg.Count;
+
+					if(IsYodaMachine)
+						ShowMessage($"Old data removed: {ghostItems} items {ghostNpc} npc {msgRemoved} messages");
+				}
+				catch (Exception ex)
+				{
+					ShowMessage(ex);
+				}
 			}
 
 			public static void Log()
@@ -66,18 +109,6 @@ namespace ACS_Yoda_Tweaks
 				PerformancePatch.w.Reset();
 				PerformancePatch.calls = 0;
 			}
-
-
-			[HarmonyPrefix]
-			[HarmonyPatch(typeof(BuildingView), "TrunOnFogVision")]
-			public static bool DisableFowUnitInstantiation()
-			{
-				if (IsYodaMachine)
-					return false;
-
-				return true;
-			}
-
 
 			public class Throttle
 			{
@@ -104,23 +135,6 @@ namespace ACS_Yoda_Tweaks
 					return false;
 				}
 			}
-
-			//[HarmonyPostfix]
-			//[HarmonyPatch(typeof(Command), "IsValid")]
-			//public static void NoCarryEquipItems(Command __instance, ref bool __result)
-			//{
-			//	if (__result == true && __instance.CommandType == "Carry")
-			//	{
-			//		if (__instance.OwnerThing is ItemThing item)
-			//		{
-			//			__result = item.EquipByWho == 0 && item.InWhoseBag == 0;
-			//			if (item.GetName() == "Jesus Story")
-			//			{
-			//				AddLog($"{item.IsHide} {item.IsValid}");
-			//			}
-			//		}
-			//	}
-			//}
 
 
 			private static Throttle _tlT = new Throttle(1.34f);
@@ -170,7 +184,6 @@ namespace ACS_Yoda_Tweaks
 			//{
 			//	return false;
 			//}
-
 
 			public static int LastNpc;
 
@@ -357,8 +370,6 @@ namespace ACS_Yoda_Tweaks
 				return _cache;
 			}
 
-
-
 			//Not working, need use get remote via lables, and construct single getdata with missing stuff like in lables
 			//[HarmonyPrefix]
 			//[HarmonyPatch(typeof(BuildingProduce), "UpdateTaskBeg")]
@@ -392,7 +403,6 @@ namespace ACS_Yoda_Tweaks
 			//	{
 			//		ShowMessage(ex);
 			//	}
-
 			//	return true;
 			//}
 		}

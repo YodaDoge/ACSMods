@@ -34,8 +34,7 @@ namespace ACS_Yoda_Tweaks
 				if (!_info.Enabled || revealedMap == World.Instance.map || !World.Instance.IsStart)
 					return;
 
-
-				revealedMap  = World.Instance.map;
+				revealedMap = World.Instance.map;
 				World.Instance.map.SetNoFog();
 				MapRender.Instance.Fog.clearFog = true;
 			}
@@ -47,6 +46,26 @@ namespace ACS_Yoda_Tweaks
 				if (IsYodaMachine)
 					__instance.multithreaded = false;
 				__instance.multithreaded = !_info.Enabled; //disable multithread in start. not big impract but should prevent thread creation
+			}
+			private static bool _fristLog = true;
+
+
+			[HarmonyPrefix]
+			[HarmonyPatch(typeof(BuildingView), "TrunOnFogVision")]
+			public static bool DisableFowUnitInstantiation() 
+			{
+				//MLL settings are loaded after this method is called. For this to work we need to load flag from somewhere else manually
+				if (IsYodaMachine)
+				{
+					if (_fristLog)
+					{
+						AddLog("FOW unisntall");
+						_fristLog = false;
+					}
+					return false;
+				}
+
+				return true;
 			}
 		}
 	}

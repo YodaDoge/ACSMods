@@ -19,9 +19,9 @@ namespace ACS_Yoda_Tweaks
 		public static bool IsYodaMachine => ACS_Yoda_Tweaks.IsYodaMachine;
 		public static bool OnSchoolMap => World.Instance.GameMode == g_emGameMode.Normal || World.Instance.GameMode == g_emGameMode.HardCore;
 
-		public static void ShowMessage(string message, string title = null) => ACS_Yoda_Tweaks.ShowMessage(message);
+		public static void ShowMessage(string message, string title = null) => Logging.ShowMessage(message);
 
-		private const int LogLength = 30;
+		private const int LogLength = 20;
 		private static Queue<string> Log = new Queue<string>();
 
 		public static void AddLog(string msg, params object[] fmt) => AddLog(string.Format(msg, fmt));
@@ -47,32 +47,6 @@ namespace ACS_Yoda_Tweaks
 			}
 			ShowMessage(stringBuilder.ToString());
 		}
-		private static HashSet<int> _once = new HashSet<int>();
-
-		protected static void Once(string s)
-		{
-			Once(() => ShowMessage(s), s.GetHashCode());
-		}
-
-		protected static bool Once(int key)
-		{
-			if (!_once.Contains(key))
-			{
-				_once.Add(key);
-				return true;
-			}
-			return false;
-		}
-
-		protected static void Once(Action value, int key = 55)
-		{
-			int val = key;// ?? value.GetHashCode();
-			if (!_once.Contains(val))
-			{
-				_once.Add(val);
-				value.Invoke();
-			}
-		}
 
 		public virtual void OnSave()
 		{
@@ -86,7 +60,7 @@ namespace ACS_Yoda_Tweaks
 		{
 			ShowLog(ex.ToString());
 
-			GUIUtility.systemCopyBuffer = ex.ToString();// Log.ToString();
+			GUIUtility.systemCopyBuffer = ex.ToString();
 		}
 
 		public abstract Meta Info { get; }
