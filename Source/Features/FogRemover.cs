@@ -21,6 +21,12 @@ namespace ACS_Yoda_Tweaks
 		public FogRemover(bool defaultEnabled) : base(defaultEnabled)
 		{
 		}
+		private const string PreventFogInit = "PreventFogInit";
+
+		internal static void Save()
+		{
+			MyConfig.Put(PreventFogInit, _info.Enabled);
+		}
 
 		[HarmonyPatch]
 		public static class Patch
@@ -35,8 +41,8 @@ namespace ACS_Yoda_Tweaks
 					return;
 
 				revealedMap = World.Instance.map;
-				World.Instance.map.SetNoFog();
 				MapRender.Instance.Fog.clearFog = true;
+				World.Instance.map.SetNoFog();
 			}
 
 			[HarmonyPostfix]
@@ -52,14 +58,13 @@ namespace ACS_Yoda_Tweaks
 
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(BuildingView), "TrunOnFogVision")]
-			public static bool DisableFowUnitInstantiation() 
+			public static bool DisableFowUnitInstantiation()
 			{
 				//MLL settings are loaded after this method is called. For this to work we need to load flag from somewhere else manually
-				if (IsYodaMachine)
+				if (MyConfig.MyPayload.TryGetValue(PreventFogInit, out object result))
 				{
-					if (_fristLog)
+					if (_fristLog && (bool)result)
 					{
-						AddLog("FOW unisntall");
 						_fristLog = false;
 					}
 					return false;

@@ -89,6 +89,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ConfigLoader.cs" />
     <Compile Include="Extensions.cs" />
     <Compile Include="Features\DisableAnimalToMonster.cs" />
     <Compile Include="Features\MiracleMaster.cs" />

@@ -1,6 +1,7 @@
 ﻿using HarmonyLib;
 using ModLoaderLite;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -8,6 +9,7 @@ using System.Reflection;
 using UnityEngine;
 using XiaWorld;
 using XiaWorld.Fight;
+using XiaWorld.SaveLoad;
 
 namespace ACS_Yoda_Tweaks
 {
@@ -25,6 +27,7 @@ namespace ACS_Yoda_Tweaks
 		}
 
 		private const string LastCallSaveName = "_LastCull";
+
 		internal static void Save()
 		{
 			MLLMain.AddOrOverWriteSave(_info.Name + LastCallSaveName, LastCull);
@@ -51,12 +54,11 @@ namespace ACS_Yoda_Tweaks
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(ThingMgr), "GetSaveData")]
 			[HarmonyPatch(typeof(CommandMgr), "GetSaveData")]
-			[HarmonyPatch(typeof(MessageMgr), "GetSaveData")]
 			public static void CullSave(MainManager __instance)
 			{
 				if (!_info.Enabled || World.Instance == null || GameMain.Instance == null)
 					return;
-				
+
 				if (LastCull > World.Instance.TolSecond - RemovalInterval)
 					return;
 				LastCull = World.Instance.TolSecond;
@@ -87,19 +89,39 @@ namespace ACS_Yoda_Tweaks
 						}
 					}
 
-					float tooOld = World.Instance.TolSecond - RemovalInterval;
-					var oldMsg = MessageMgr.Instance.m_mapLevelMsg.Where(x => x._Time < tooOld).ToList();
-					oldMsg.ForEach(x => MessageMgr.Instance.RemoveMessage(x));
-					int msgRemoved = oldMsg.Count;
+					if (IsYodaMachine)
+						ShowMessage($"Old data removed: {ghostItems} items {ghostNpc} npc");
 
-					if(IsYodaMachine)
-						ShowMessage($"Old data removed: {ghostItems} items {ghostNpc} npc {msgRemoved} messages");
+					MyConfig.Put(CleanMsgConfig, true);
+					MyConfig.Save();
 				}
 				catch (Exception ex)
 				{
 					ShowMessage(ex);
 				}
 			}
+
+			[HarmonyPrefix]
+			[HarmonyPatch(typeof(MessageMgr), "Load")]
+			public static void Load(SL_GAME Sdata)
+			{
+				try
+				{
+					if (MyConfig.MyPayload.ContainsKey(CleanMsgConfig))
+					{
+						float tooOld = World.Instance.TolSecond - RemovalInterval;
+						int removed = Sdata.NMsg.data.RemoveAll(x => x._Time < tooOld);
+						MyConfig.MyPayload.Remove(CleanMsgConfig);
+						MyConfig.Save();
+					}
+				}
+				catch (Exception ex)
+				{
+					ShowMessage(ex);
+				}
+			}
+
+			private static string CleanMsgConfig = "CleanMessagesOnLoad";
 
 			public static void Log()
 			{

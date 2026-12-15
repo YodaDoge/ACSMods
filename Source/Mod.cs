@@ -29,7 +29,7 @@ namespace ACS_Yoda_Tweaks
 		{
 			while (Log.Count >= LogLength)
 				Log.Dequeue();
-			Log.Enqueue(msg);
+			Log.Enqueue(DateTime.Now.ToString("mm:ss") + ": " + msg);
 		}
 
 		public static void ShowLog(string msg = "")

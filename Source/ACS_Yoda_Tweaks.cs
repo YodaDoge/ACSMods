@@ -1,14 +1,19 @@
 ﻿using ACS_Yoda_Tweaks.AutoA2H;
 using FairyGUI;
-using HarmonyLib;
+using Light2D;
 using ModLoaderLite;
 using ModLoaderLite.Config;
+using ModLoaderLite.JsonExs;
 using Mono.Cecil;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -67,26 +72,10 @@ namespace ACS_Yoda_Tweaks
 		public static void OnInit()
 		{
 			Logging.WarnIfHarmonyConflict();
-			if (GameMain.Instance != null)
-			{
-				AddLog("INIT " + GameMain.Instance.LoadFile);
-			}
-			else
-			{
-				AddLog("INIT empty");
-			}
 		}
 
 		public static void OnLoad()
 		{
-
-			if (IsYodaMachine && LuaMgr.Instance != null)
-			{
-				var sl = new SL_GAME();
-				LuaMgr.Instance.Save(sl);
-				ShowMessage(sl.ModSave);
-			}
-
 			var file = KLog.logFilePath;
 			if (IsYodaMachine)
 			{
@@ -132,6 +121,8 @@ namespace ACS_Yoda_Tweaks
 			bool v = MLLMain.AddOrOverWriteSave(A2H.Name, A2H.AutoNPC);
 			MessageIgnore.Save();
 			PerformanceMod.Save();
+			FogRemover.Save();
+			MyConfig.Save();
 		}
 
 		private static void LoadSavedConfig()
@@ -155,24 +146,6 @@ namespace ACS_Yoda_Tweaks
 			A2H.InitNpcCache(a2h);
 			MessageIgnore.Load();
 			PerformanceMod.Load();
-		}
-
-		[HarmonyPatch]
-		public static class LuadModData
-		{
-			[HarmonyPostfix]
-			[HarmonyPatch(typeof(LuaMgr), "Load")]
-			public static void AfterLuaLoad(SL_GAME data)
-			{
-				//doLoad
-			}
-
-			[HarmonyPostfix]
-			[HarmonyPatch(typeof(LuaMgr), "Save")]
-			public static void AfterLuaLoad(SL_GAME data)
-			{
-				//do save
-			}
 		}
 	}
 }
