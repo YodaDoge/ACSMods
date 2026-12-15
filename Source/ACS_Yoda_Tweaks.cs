@@ -51,6 +51,7 @@ namespace ACS_Yoda_Tweaks
 			new MasterNoBreakGuard(false).Info,
 			new DisableAnimalToMonster(false).Info,
 			new ShowManual(false).Info,
+			new AnimalIcognito(false).Info,
 			new ImmortalSaveLoad(false).Info,
 			new Everywhere(false).Info,
 			new NoClickSocial(false).Info,

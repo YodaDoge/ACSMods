@@ -83,7 +83,9 @@ namespace ACS_Yoda_Tweaks
 					if (thing != null)
 					{
 						if (thing is Npc npc)
-							AddLog($"stage {npc.PropertyMgr.Practice?.GongStateLevel} Neck {npc.PropertyMgr.Practice?.CurNeck?.Kind} touchy {npc.PropertyMgr.Practice.TouchNeck}");
+						{
+							AddLog($"stage {npc.Camp}");
+						}
 						else if (thing is ItemThing it)
 							AddLog($"{thing.def.Name} {thing.TagData.CheckTag("_WearAble")} {thing.Camp} {thing.Rate}  {thing.def.Item.Equip.NeedSex} ");
 						else if (thing is BuildingThing b)

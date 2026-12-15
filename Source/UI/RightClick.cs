@@ -63,54 +63,84 @@ namespace ACS_Yoda_Tweaks
 						}
 					}
 				}
-
-				if (me.IsVistor || me.IsRealPlayerThing)
+				bool keepWOrking = HandleItems(key, me);
+				if (!keepWOrking)
 				{
-					foreach (var thing in World.Instance.map.Things.GetThingsAtGrid(key))
+					return false;
+				}
+
+				if (!me.IsLingShou && me.Race.RaceType == g_emNpcRaceType.Animal && me.Camp == XiaWorld.Fight.g_emFightCamp.Player)
+				{
+					AreaBase areaBase = AreaMgr.Instance.CheckArea(key, "Breeding");
+					if (areaBase is AreaBreeding areaBreeding &&
+						WorldMgr.Instance.curWorld.map.Things.GetPlayerActiveNpcs(g_emNpcRaceType.Animal)
+																.Count(x => x.BrAnimalData.BAreaID == areaBreeding.ID) < areaBreeding.m_lisGrids.Count)
 					{
-						if (thing is ItemThing itm && (itm.Camp == XiaWorld.Fight.g_emFightCamp.Player || itm.Camp == XiaWorld.Fight.g_emFightCamp.None))
+						me.BrAnimalData.BAreaID = areaBreeding.ID;
+						GameWatch.Instance.PlayUIAudio("Sound/UI/click");
+						return false;
+					}
+				}
+
+				return true;
+			}
+
+			private static bool HandleItems(int key, Npc me)
+			{
+				var playerNpc = me.IsRealPlayerThing && me.Race.RaceType == g_emNpcRaceType.Wisdom;
+				var items = World.Instance.map.Things.GetThingsAtGrid(key);
+				if (items == null)
+					return true;
+				foreach (var thing in items)
+				{
+					if (thing == null)
+						continue;
+					if (playerNpc && thing is ItemThing itm && (itm.Camp == XiaWorld.Fight.g_emFightCamp.Player || itm.Camp == XiaWorld.Fight.g_emFightCamp.None))
+					{
+						me.AddCommand("EquipItem", itm);
+						ReactiveDisciples.TryCancelJob(me);
+						GameWatch.Instance.PlayUIAudio("Sound/UI/click");
+						return false;
+					}
+					else if (thing is BuildingThing building)
+					{
+						//AddLog(building.def.Name);
+						if (building.def.Name == "Building_BookShelf_CangJing" && !me.IsVistor)
 						{
-							me.AddCommand("EquipItem", itm);
-							ReactiveDisciples.TryCancelJob(me);
+							if (me.CanDoMagic() && me.Rank == g_emNpcRank.Disciple && me.GongKind == g_emGongKind.Dao)
+								Wnd_CangJingGeWindow.Instance.Show(building, 1, me);
+						}
+						else if ((playerNpc || me.IsVistor) && building.BuildingState >= g_emBuildingState.Working && building.TagData.CheckTag("Practice") > 0)
+						{
+							if (building.CheckOwner(me))
+							{
+								AddLog("hgreasher");
+								return false;
+							}
+
+							var isBed = building.def.Building.IsBed > 0;
+							if (building.Owners?.Count > 0)
+							{
+								foreach (var o in building.Owners.ToArray())
+								{
+									if (isBed)
+										o.SetBed(null);
+									else
+										o.SetPracticePlace(null);
+								}
+							}
+
+							if (isBed)
+								me.SetBed(building);
+							else if (me.Rank == g_emNpcRank.Disciple)
+								me.SetPracticePlace(building);
+
 							GameWatch.Instance.PlayUIAudio("Sound/UI/click");
 							return false;
 						}
-						else if (thing is BuildingThing building)
-						{
-							//AddLog(building.def.Name);
-							if (building.def.Name == "Building_BookShelf_CangJing")
-							{
-								if (me.CanDoMagic() && me.Rank == g_emNpcRank.Disciple && me.GongKind == g_emGongKind.Dao)
-									Wnd_CangJingGeWindow.Instance.Show(building, 1, me);
-							}
-							else if (building.BuildingState >= g_emBuildingState.Working && building.TagData.CheckTag("Practice") > 0)
-							{
-								if (building.CheckOwner(me))
-									return false;
-
-								var isBed = building.def.Building.IsBed > 0;
-								if (building.Owners?.Count > 0)
-								{
-									foreach (var o in building.Owners.ToArray())
-									{
-										if (isBed)
-											o.SetBed(null);
-										else
-											o.SetPracticePlace(null);
-									}
-								}
-
-								if (isBed)
-									me.SetBed(building);
-								else if (me.Rank == g_emNpcRank.Disciple)
-									me.SetPracticePlace(building);
-
-								GameWatch.Instance.PlayUIAudio("Sound/UI/click");
-								return false;
-							}
-						}
 					}
 				}
+
 				return true;
 			}
 		}
