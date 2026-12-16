@@ -1,24 +1,13 @@
 ﻿using ACS_Yoda_Tweaks.AutoA2H;
-using FairyGUI;
-using Light2D;
 using ModLoaderLite;
 using ModLoaderLite.Config;
-using ModLoaderLite.JsonExs;
-using Mono.Cecil;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Serialization;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-using XiaWorld;
-using XiaWorld.SaveLoad;
 using static ACS_Yoda_Tweaks.Mod;
 
 namespace ACS_Yoda_Tweaks
@@ -39,27 +28,29 @@ namespace ACS_Yoda_Tweaks
 			//new HandworkPriority().Info,
 			//new CopyBuildThing(true).Info,
 			new CultivationTweaks(true).Info,
-			new ReactiveDisciples(true).Info,
-			new RightClick(true).Info,
 			new MindfulDresser(true).Info,
 
+			//new always active
+			//new RightClick(true).Info,
+			//new ReactiveDisciples(true).Info,
+			//new ShowManual(true).Info,
+			//new A2H(true).Info,
+			//new EmptyPrio(false).Info,
+			//new PerformanceMod(false).Info,
+			//new PolicyEventTimer(false).Info,
+
 			//default off
-			new A2H(false).Info,
 			new AutoPause(false).Info,
 			new AutoTalismanToggle(false).Info,
 			new AmbientLightMod(false).Info,
 			new MasterNoBreakGuard(false).Info,
 			new DisableAnimalToMonster(false).Info,
-			new ShowManual(false).Info,
 			new AnimalIcognito(false).Info,
 			new ImmortalSaveLoad(false).Info,
 			new Everywhere(false).Info,
 			new NoClickSocial(false).Info,
 			new OneClickInterrogate(false).Info,
 			new FogRemover(false).Info,
-			new EmptyPrio(false).Info,
-			new PerformanceMod(false).Info,
-			new PolicyEventTimer(false).Info,
 			new SmeltManual(false).Info,
 			new SimulateAttainmentModifiers(false).Info,
 		};

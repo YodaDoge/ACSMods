@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 using XiaWorld;
 using XiaWorld.UI.InGame;
 using static XiaWorld.AuctionData;
@@ -15,7 +16,7 @@ namespace ACS_Yoda_Tweaks
 	public class PolicyEventTimer : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("AgencyEventTimer", "Show next policy event time", false);
+		private static Meta _info = new Meta("AgencyEventTimer", "Show next policy event time", true);
 
 		private static bool _pauseAfterLoad = false;
 
@@ -35,29 +36,42 @@ namespace ACS_Yoda_Tweaks
 
 			static int fontSize = 0;
 
-			[HarmonyPostfix]
-			[HarmonyPatch(typeof(Wnd_QuickCityWindow), "UpRegionPolicy")]
-			public static void UpRegionPolicy(Wnd_QuickCityWindow __instance, OutspreadMgr.Region region, UI_QuickCityItem qbtn)
-			{
-				if (region == null)
-					return;
-				try
-				{
-					OutspreadMgr.Instance.Step(0.00001f);
-					qbtn.m_qingxiang.title = PolicyEventString(region, true);
-					var txt = qbtn.m_qingxiang.GetTextField();
-					txt.singleLine = false;
-					if (fontSize == 0)
-					{
-						fontSize = txt.fontsize - 2;
-					}
-					txt.fontsize = fontSize;
-					//txt.width = 150;
-					txt.align = AlignType.Center;
-				}
-				catch (Exception)
-				{
+			static Throttle t = new Throttle(0.1f);
 
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(Wnd_QuickCityWindow), "OnUpdate")]
+			public static void QuickWindowUpdate(Dictionary<string, UI_QuickCityItem> ___QuickCityDic) //when pressing K
+			{
+				if (t.Check(Time.deltaTime))
+				{
+					UpdateTimer(___QuickCityDic);
+					OutspreadMgr.Instance.OnStep(0.0f);
+				}
+			}
+
+			private static void UpdateTimer(Dictionary<string, UI_QuickCityItem> ___QuickCityDic)
+			{
+				foreach (var item in ___QuickCityDic)
+				{
+					try
+					{
+						OutspreadMgr.Region region = IManagerModule_LoopInterval<OutspreadMgr>.Instance.GetRegion(item.Key);
+						item.Value.m_qingxiang.title = PolicyEventString(region, true);
+						var txt = item.Value.m_qingxiang.GetTextField();
+						txt.singleLine = false;
+						if (fontSize == 0)
+						{
+							fontSize = txt.fontsize - 2;
+						}
+						txt.fontsize = fontSize;
+						//txt.width = 150;
+						txt.align = AlignType.Center;
+						item.Value.m_qingxiang.tooltips = "Next event in " + GetTimeString(region); ;
+					}
+					catch (Exception ex)
+					{
+						//ShowMessage(ex);
+					}
 				}
 			}
 
@@ -81,18 +95,22 @@ namespace ACS_Yoda_Tweaks
 
 			private static string PolicyEventString(Region region, bool lineBreak = false)
 			{
-				var nextStory = (region.RegionPolicy.lastPolicyTime + GetPolicyInterval(region)) - World.Instance.TolSecondD;
-
 				string next = OutspreadMgr.Instance.GetPolicyDef(region.Policy)?.DisplayName;
 				next += lineBreak ? "\r\n" : " ";
+				next += GetTimeString(region);
+				return next;
+			}
+
+			private static string GetTimeString(Region region)
+			{
+				var nextStory = (region.RegionPolicy.lastPolicyTime + GetPolicyInterval(region)) - World.Instance.TolSecondD;
 				if (nextStory > 180)
 				{
 					nextStory /= 600;
-					next += $"{nextStory:N1}d";
+					return $"{nextStory:N1}d";
 				}
 				else
-					next += $"{nextStory:N0}s";
-				return next;
+					return $"{nextStory:N0}s";
 			}
 
 			private static float specFocusInterval;

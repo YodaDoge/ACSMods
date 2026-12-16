@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using UnityEngine;
 using XiaWorld;
 using XiaWorld.Fight;
@@ -13,13 +14,14 @@ using XiaWorld.SaveLoad;
 
 namespace ACS_Yoda_Tweaks
 {
+
 	public class PerformanceMod : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("PerformanceMod", "Performance Boost", false);
+		private static Meta _info = new Meta("PerformanceMod", "Performance Boost", true);
 
 		private const int OneYear = 600 * 112;
-		private const int RemovalInterval = OneYear / 2;
+		private const int RemovalInterval = 5;
 		public static int LastCull = 0;
 
 		public PerformanceMod(bool defaultEnabled) : base(defaultEnabled)
@@ -47,11 +49,9 @@ namespace ACS_Yoda_Tweaks
 				int ghostItems = 0;
 
 				var itemThings = ThingMgr.Instance.GetThingList(g_emThingType.Item);
-				HashSet<ItemThing> toDelete = new HashSet<ItemThing>();
 				foreach (ItemThing item in itemThings)
 				{
-					var val = item.Key + item.InWhoseBag + item.InWhoseHand + item.EquipByWho;
-					if (val == 0)
+					if (item.Key == 0 && item.InWhoseBag == 0 && item.InWhoseBag == 0 && item.InWhoseHand == 0)
 					{
 						ThingMgr.Instance.RemoveThing(item, true);
 						ghostItems++;
@@ -69,16 +69,20 @@ namespace ACS_Yoda_Tweaks
 					}
 				}
 
-				if (IsYodaMachine)
-					ShowMessage($"Old data removed: {ghostItems} items {ghostNpc} npc");
-
-				MyConfig.Put(CleanMsgConfig, true);
-				MyConfig.Save();
+				KLog.Dbg($"Old data removed: {ghostItems} items {ghostNpc} npc");
 			}
 			catch (Exception ex)
 			{
 				ShowMessage(ex);
 			}
+		}
+
+		public static void LogMeasurePerformance()
+		{
+			Mod.AddLog($"ms/call {(double)PerformancePatch.w.Elapsed.TotalMilliseconds / PerformancePatch.calls:F3}\n cpu ms/sec: {PerformancePatch.w.Elapsed.TotalMilliseconds / (PerformancePatch.total.Elapsed.TotalMilliseconds / 1000):F3}\n calls/sec {PerformancePatch.calls / (PerformancePatch.total.Elapsed.TotalMilliseconds / 1000):F1} ");
+			PerformancePatch.total.Reset();
+			PerformancePatch.w.Reset();
+			PerformancePatch.calls = 0;
 		}
 
 		[HarmonyPatch]
@@ -113,6 +117,7 @@ namespace ACS_Yoda_Tweaks
 						if (!___thing.IsSelected && !Input.GetKey(KeyCode.LeftAlt))
 						{
 							__result = false;
+
 							return false;
 						}
 				}
@@ -124,13 +129,13 @@ namespace ACS_Yoda_Tweaks
 			[HarmonyPatch(typeof(CommandMgr), "GetSaveData")]
 			public static void CullSave(MainManager __instance)
 			{
-				MyConfig.Save();
 				if (!_info.Enabled || World.Instance == null || GameMain.Instance == null)
 					return;
 
-				if (LastCull > World.Instance.TolSecond - RemovalInterval)
+				if (LastCull > World.Instance.DayCount - RemovalInterval)
 					return;
-				LastCull = (int)World.Instance.TolSecond;
+				LastCull = (int)World.Instance.DayCount;
+				Save(); //saves last cull
 				PerformanceMod.CullSave();
 			}
 
@@ -140,14 +145,9 @@ namespace ACS_Yoda_Tweaks
 			{
 				try
 				{
-					if (MyConfig.MyPayload.ContainsKey(CleanMsgConfig))
-					{
-						float tooOld = World.Instance.TolSecond - (OneYear + (RemovalInterval / 2));
-						int removed = Sdata.NMsg.data.RemoveAll(x => x._Time < tooOld);
-						AddLog("removed old messages " + removed);
-						MyConfig.MyPayload.Remove(CleanMsgConfig);
-						MyConfig.Save();
-					}
+					float tooOld = World.Instance.TolSecond - (OneYear + (RemovalInterval / 2));
+					int removed = Sdata.NMsg.data.RemoveAll(x => x._Time < tooOld);
+					KLog.Dbg("removed old messages " + removed);
 				}
 				catch (Exception ex)
 				{
@@ -155,39 +155,9 @@ namespace ACS_Yoda_Tweaks
 				}
 			}
 
-			public static void Log()
-			{
-				Mod.AddLog($"ms/call {(double)PerformancePatch.w.Elapsed.TotalMilliseconds / PerformancePatch.calls:F3}\n cpu ms/sec: {PerformancePatch.w.Elapsed.TotalMilliseconds / (PerformancePatch.total.Elapsed.TotalMilliseconds / 1000):F3}\n calls/sec {PerformancePatch.calls / (PerformancePatch.total.Elapsed.TotalMilliseconds / 1000):F1} ");
-				PerformancePatch.total.Reset();
-				PerformancePatch.w.Reset();
-				PerformancePatch.calls = 0;
-			}
 
-			public class Throttle
-			{
-				public Throttle(float intervalS)
-				{
-					IntervalInS = intervalS;
-				}
 
-				private float Total;
-				public float IntervalInS;
 
-				public bool Check(ref float dt)
-				{
-					if (!_info.Enabled)
-						return true;
-
-					Total += dt;
-					dt = Total;
-					if (Total >= IntervalInS)
-					{
-						Total = 0;
-						return true;
-					}
-					return false;
-				}
-			}
 
 			[HarmonyPostfix]
 			[HarmonyPatch(typeof(ResourceLoader), "NewGameObjectAsync")]

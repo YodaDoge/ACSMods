@@ -18,7 +18,7 @@ namespace ACS_Yoda_Tweaks
 	public class ShowManual : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("ShowManual", "Flag NPC with Manual", false);
+		private static Meta _info = new Meta("ShowManual", "Flag NPC with Manual", true);
 
 		private static bool _pauseAfterLoad = false;
 

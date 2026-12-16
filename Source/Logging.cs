@@ -102,7 +102,7 @@ namespace ACS_Yoda_Tweaks
 
 				if (gButton.name == "pause" && UnityEngine.Input.GetKey(KeyCode.LeftControl))
 				{
-					//LogCOmmands();
+					//PerformanceMod.LogMeasurePerformance();
 					ShowLog();
 					//var key = GridMgr.Inst.Pos2Grid(new Vector3(1, 1, 0));
 					//var t = World.Instance.map.Things.GetThingsAtGrid(key);

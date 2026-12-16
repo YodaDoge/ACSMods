@@ -35,7 +35,6 @@ namespace ACS_Yoda_Tweaks
 				head = Mathf.Max(len, head);
 
 				bool useZip = !fileHead.T && !WorldDebugValue.ReadOSave;
-				Mod.AddLog("Using zip " + useZip);
 				using (FileStream fs = File.OpenRead(str1))
 				{
 					using (MemoryStream memStream = new MemoryStream())
@@ -69,9 +68,8 @@ namespace ACS_Yoda_Tweaks
 			}
 			catch (Exception ex)
 			{
-				Mod.AddLog(ex.ToString());
+				KLog.Dbg(ex.ToString());
 			}
-			Mod.AddLog("loaded from mem " + (__result != null));
 			return __result == null;
 		}
 	}

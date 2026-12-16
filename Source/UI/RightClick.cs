@@ -114,7 +114,6 @@ namespace ACS_Yoda_Tweaks
 						{
 							if (building.CheckOwner(me))
 							{
-								AddLog("hgreasher");
 								return false;
 							}
 

@@ -19,7 +19,7 @@ namespace ACS_Yoda_Tweaks
 	public class SimulateAttainmentModifiers : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("SimulateAttainmentModifiers", "Simulate Attainment Gear on XP consumption", false);
+		private static Meta _info = new Meta("SimulateAttainmentModifiers", "Simulate Attainment Gear for XP consumption", false);
 		public SimulateAttainmentModifiers(bool defaultEnabled) : base(defaultEnabled)
 		{
 			_searchCache = new Dictionary<string, KeyValuePair<float, bool>>();

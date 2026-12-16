@@ -13,7 +13,7 @@ namespace ACS_Yoda_Tweaks
 	public class AutoPause : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("AutoPause", "Auto Pause on Load", false);
+		private static Meta _info = new Meta("AutoPause", "Auto Pause on Load/Focusloss", false);
 
 		private static bool _pauseAfterLoad = false;
 

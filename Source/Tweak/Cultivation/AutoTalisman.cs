@@ -12,7 +12,7 @@ namespace ACS_Yoda_Tweaks
 	public class AutoTalismanToggle : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("AutoTalisman", "Auto Toggle suitable Talisman", false);
+		private static Meta _info = new Meta("AutoTalisman", "Auto Toggle helpful Talisman", false);
 		public AutoTalismanToggle(bool defaultEnabled) : base(defaultEnabled)
 		{
 		}

@@ -105,6 +105,7 @@
     <Compile Include="Tweak\InMemoryLoad.cs" />
     <Compile Include="Tweak\AnimalTweaks.cs" />
     <Compile Include="Tweak\ShendaoTweak.cs" />
+    <Compile Include="Tweak\Throttle.cs" />
     <Compile Include="UI\BranchDropDown.cs" />
     <Compile Include="UI\RightClick.cs" />
     <Compile Include="UI\Misc.cs" />

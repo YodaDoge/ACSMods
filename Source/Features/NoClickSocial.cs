@@ -14,7 +14,7 @@ using static ACS_Yoda_Tweaks.Mod;
 public class NoClickSocial : Mod
 {
 	public override Meta Info => _info;
-	private static Meta _info = new Meta("NoClickSocial", "No click Favor, Infos & manual btn", false);
+	private static Meta _info = new Meta("NoClickSocial", "Instant Favor & Interrogation", false);
 
 	public NoClickSocial(bool defaultEnabled) : base(defaultEnabled)
 	{
