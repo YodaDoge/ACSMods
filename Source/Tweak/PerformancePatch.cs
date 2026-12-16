@@ -93,6 +93,31 @@ namespace ACS_Yoda_Tweaks
 			// MapStoryMgr 0.1 ms/sec
 			// WarehouseMgr = default Throttled
 			// WorldMgr = ms/call 0.159 cpu ms/sec: 4.815
+			private static void StartClock()
+			{
+				calls++;
+				w.Start();
+				total.Start();
+			}
+
+			[HarmonyPrefix]
+			[HarmonyPatch(typeof(ThingHUD), "CheckShow")]
+			public static bool SkipScreenSpaceCheck(Thing ___thing, ref bool __result) //this check first = faster than checking inscreen as in original
+			{
+				if (!_info.Enabled)
+					return true;
+
+				if (___thing?.ThingType == g_emThingType.Item)
+				{
+					if (MapCamera.Instance?.MainCamera?.orthographicSize > 6) // <= 6 = need to check if in screen
+						if (!___thing.IsSelected && !Input.GetKey(KeyCode.LeftAlt))
+						{
+							__result = false;
+							return false;
+						}
+				}
+				return true;
+			}
 
 			[HarmonyPrefix]
 			[HarmonyPatch(typeof(ThingMgr), "GetSaveData")]
@@ -132,7 +157,6 @@ namespace ACS_Yoda_Tweaks
 
 			public static void Log()
 			{
-				//Mod.AddLog($"areas {PlacesMgr.Instance.MapExplors}");
 				Mod.AddLog($"ms/call {(double)PerformancePatch.w.Elapsed.TotalMilliseconds / PerformancePatch.calls:F3}\n cpu ms/sec: {PerformancePatch.w.Elapsed.TotalMilliseconds / (PerformancePatch.total.Elapsed.TotalMilliseconds / 1000):F3}\n calls/sec {PerformancePatch.calls / (PerformancePatch.total.Elapsed.TotalMilliseconds / 1000):F1} ");
 				PerformancePatch.total.Reset();
 				PerformancePatch.w.Reset();
@@ -165,6 +189,20 @@ namespace ACS_Yoda_Tweaks
 				}
 			}
 
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(ResourceLoader), "NewGameObjectAsync")]
+			public static void FixCacheTime(string path, Action<GameObject> Callback, string ex, Vector3? pos, int ani_type, Dictionary<string, float> ___cacheTime)
+			{
+				try
+				{
+					string key = $"{path}|{ex}";
+					___cacheTime[key] = (float)World.Instance.TolSecond;
+				}
+				catch (Exception exc)
+				{
+					ShowMessage(exc);
+				}
+			}
 
 			private static Throttle _tlT = new Throttle(0.97f);
 			[HarmonyPrefix]
