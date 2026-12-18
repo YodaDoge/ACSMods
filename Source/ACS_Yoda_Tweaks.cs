@@ -28,7 +28,7 @@ namespace ACS_Yoda_Tweaks
 			//new HandworkPriority().Info,
 			//new CopyBuildThing(true).Info,
 			new CultivationTweaks(true).Info,
-			new MindfulDresser(true).Info,
+			//new MindfulDresser(true).Info,
 
 			//new always active
 			//new RightClick(true).Info,
@@ -43,6 +43,7 @@ namespace ACS_Yoda_Tweaks
 			new AutoPause(false).Info,
 			new AutoTalismanToggle(false).Info,
 			new AmbientLightMod(false).Info,
+			new FogRemover(false).Info,
 			new MasterNoBreakGuard(false).Info,
 			new DisableAnimalToMonster(false).Info,
 			new AnimalIcognito(false).Info,
@@ -50,7 +51,6 @@ namespace ACS_Yoda_Tweaks
 			new Everywhere(false).Info,
 			new NoClickSocial(false).Info,
 			new OneClickInterrogate(false).Info,
-			new FogRemover(false).Info,
 			new SmeltManual(false).Info,
 			new SimulateAttainmentModifiers(false).Info,
 		};

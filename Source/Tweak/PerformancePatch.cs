@@ -21,7 +21,7 @@ namespace ACS_Yoda_Tweaks
 		private static Meta _info = new Meta("PerformanceMod", "Performance Boost", true);
 
 		private const int OneYear = 600 * 112;
-		private const int RemovalInterval = 5;
+		private const int RemovalInterval = 10;
 		public static int LastCull = 0;
 
 		public PerformanceMod(bool defaultEnabled) : base(defaultEnabled)
@@ -37,7 +37,7 @@ namespace ACS_Yoda_Tweaks
 
 		internal static void Load()
 		{
-			LastCull = MyConfig.MyPayload.ContainsKey(LastCullKey) ? (int)MyConfig.MyPayload[LastCullKey] : 0;
+			LastCull = MyConfig.Get<int>(LastCullKey);
 		}
 
 		private static string CleanMsgConfig = "CleanMessagesOnLoad";
@@ -62,7 +62,7 @@ namespace ACS_Yoda_Tweaks
 				var npcs = ThingMgr.Instance.GetThingList(g_emThingType.Npc);
 				foreach (Npc npc in npcs)
 				{
-					if (npc.Key == 0 && npc.IsAlive == false)
+					if (npc.Key == 0 && npc.IsAlive == false && !npc.IsInRemote && npc.InBuilding == null)
 					{
 						ThingMgr.Instance.RemoveThing(npc, true, true);
 						ghostNpc++;
@@ -91,6 +91,7 @@ namespace ACS_Yoda_Tweaks
 			public static Stopwatch w = new Stopwatch();
 			public static int calls;
 			public static Stopwatch total = new Stopwatch();
+
 			//WeatherMapData.Update 0.15 MS/sec
 			//[HarmonyPatch(typeof(MainManager), "Step")] ~1ms/call  30ms/sec
 			// PlacesMgr = 0.1 ms/sec
@@ -154,8 +155,52 @@ namespace ACS_Yoda_Tweaks
 					ShowMessage(ex);
 				}
 			}
+			private static Coroutine cr;
+			private static List<WeakReference> _cracker = new List<WeakReference>();
 
+			[HarmonyPostfix]
+			[HarmonyPatch(typeof(BuildingHelperFirecracker), "TurnOn")]
+			public static void FixMissingOnstep(BuildingHelperFirecracker __instance)
+			{
+				if (!__instance.Runing)
+					return;
 
+				if (!_cracker.Any(x => x.IsAlive && x.Target == __instance))
+					_cracker.Add(new WeakReference(__instance));
+
+				if (cr == null)
+					cr = GameMain.Instance.StartCoroutine(DelayedAction());
+			}
+
+			public static IEnumerator DelayedAction()
+			{
+				try
+				{
+					while (_cracker.Any())
+					{
+						try
+						{
+							_cracker.RemoveAll(x => !x.IsAlive || ((BuildingHelperFirecracker)x.Target)?.Runing != true);
+							for (int i = 0; i < _cracker.Count; i++)
+							{
+								var helper = (BuildingHelperFirecracker)_cracker[i].Target;
+								helper.OnStep(0.1f);
+								helper.OnRender(0.1f);
+							}
+						}
+						catch (Exception ex)
+						{
+							ShowMessage(ex);
+						}
+
+						yield return new WaitForSeconds(0.1f);
+					}
+				}
+				finally
+				{
+					cr = null;
+				}
+			}
 
 
 

@@ -14,7 +14,7 @@ namespace ACS_Yoda_Tweaks
 	public class FogRemover : Mod
 	{
 		public override Meta Info => _info;
-		private static Meta _info = new Meta("FogRemover", "Remove Map Fog", false);
+		private static Meta _info = new Meta("FogRemover", "Disable Fog of War", false);
 
 		private static bool _doPause = false;
 
@@ -61,12 +61,10 @@ namespace ACS_Yoda_Tweaks
 			public static bool DisableFowUnitInstantiation()
 			{
 				//MLL settings are loaded after this method is called. For this to work we need to load flag from somewhere else manually
-				if (MyConfig.MyPayload.TryGetValue(PreventFogInit, out object result))
+				if (MyConfig.Get<bool>(PreventFogInit))
 				{
-					if (_fristLog && (bool)result)
-					{
+					if (_fristLog)
 						_fristLog = false;
-					}
 					return false;
 				}
 

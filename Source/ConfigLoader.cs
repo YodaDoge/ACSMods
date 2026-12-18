@@ -16,10 +16,21 @@ namespace ACS_Yoda_Tweaks
 			return Path.Combine(configPath, GameWatch.Instance.LoadFile + ".json");
 		}
 
-		public static Dictionary<string, object> MyPayload = new Dictionary<string, object>();
+		public static Dictionary<string, Newtonsoft.Json.Linq.JToken> MyPayload = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
+
 		public static void Put(string key, object val)
 		{
-			MyPayload[key] = val;
+			MyPayload[key] = val == null
+				? Newtonsoft.Json.Linq.JValue.CreateNull()
+				: Newtonsoft.Json.Linq.JToken.FromObject(val);
+		}
+
+		public static T Get<T>(string key)
+		{
+			if (!MyPayload.TryGetValue(key, out var token) || token == null || token.Type == Newtonsoft.Json.Linq.JTokenType.Null)
+				return default(T);
+
+			return token.ToObject<T>();
 		}
 
 		[HarmonyPatch]
@@ -31,14 +42,15 @@ namespace ACS_Yoda_Tweaks
 			{
 				try
 				{
-					MyPayload = new Dictionary<string, object>();
+					MyPayload = new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
 					if (GameMain.Instance != null && !string.IsNullOrEmpty(GameMain.Instance.LoadFile))
 					{
 						var path = GetConfigFilePath();
 						if (File.Exists(path))
 						{
-							var text = File.ReadAllText(GetConfigFilePath());
-							MyPayload = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, object>>(text);
+							var text = File.ReadAllText(path);
+							MyPayload = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, Newtonsoft.Json.Linq.JToken>>(text)
+								?? new Dictionary<string, Newtonsoft.Json.Linq.JToken>();
 						}
 					}
 				}

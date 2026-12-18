@@ -90,7 +90,7 @@ namespace ACS_Yoda_Tweaks
 							AddLog($"{thing.def.Name} {thing.TagData.CheckTag("_WearAble")} {thing.Camp} {thing.Rate}  {thing.def.Item.Equip.NeedSex} ");
 						else if (thing is BuildingThing b)
 						{
-							AddLog($"{thing.def.Name} ");
+							AddLog($"{thing.def.Name} {b.BuildingState} {b.Key}");
 						}
 					}
 				}

@@ -2,6 +2,64 @@
 Application restart required after enabling this mod! 
 Can be added/removed from ongoing saves.
 SourceCode and Readme: [url]https://github.com/YodaDoge/ACSMods/[/url]
+
+[h2]>10 different bugfixes[/h2]
+[h2]>20 improvements to existing UI[/h2]
+[h2]~10% more FPS[/h2]
+[h2]~5-20% Smaller savegame size[/h2]
+[h2]Smarter Npc decisions[/h2]
+[h2]Most Features Opt-In to preserve vanilla feeling[/h2]
+
+[h2]Default Features[/h2]
+[list]
+*[b]Animal Autothink[/b]
+Select thoughts you want an animal to learn. It will autonomously think, memorize and study to attain them.
+*[b]Miracle Overview[/b]
+Added a Miracle button to the bottom left of the screen <br/>
+All learned miracles can be searched and cast directly from this window. <br/>
+Never scramble to find the right inner for your remolding or refinement ever again.
+*[b]Meditation and Cultivation Tweaks[/b][i]*[/i]
+Balanced cultivation plan properly maintains mental state.
+Meditation is automatically used in place of cultivation.
+Meditation uses Spirit Root Sympathy. 
+Meditation is cancelled upon dropping to 50 Mental State or less.
+Inners at their bottleneck practice for XP and Qi-regen. 
+Standard Bottlenecks (no GC, Adventure, Peon or any costs) are automatically attempted
+[b]Elysium Compatible[/b]: This logic is naturally bypassed if the Disciple is managed by Elysium
+[/list]
+* Can be disabled in Mod settings
+
+[h2]Optional Features[/h2]
+Following Features can be enabled in the MLL menu (Esc => MLL)
+[list]
+[*][b]Auto Pause on Load/Window Focus loss[/b]
+[*][b]Auto Toggle Talisman[/b]
+Entering Breakthrough, Cultivation, Adventures or Fights will enable appropiate Talismans.
+[*][b]Brighter Daylight[/b]
+Days are brighter, creating a stronger contrast between day and night.
+[*][b]Disable Fog of War[/b]
+Disables Fog of War on home and adventure Maps. (Can Improve performance)
+[*][b]Disable Guarding Activity for Mentors[/b] 
+[*][b]Disable random Animal to Monster mutations[/b] 
+[*][b]Hide Tame Animal Names[/b]
+[*][b]Immortal Save/Load[/b]
+[*][b]Map Wide Branch Area[/b]
+Branch area bonus is applied to their respective disciples at all time.
+One such area per branch must exist on the map for this to work.
+[*][b]One Click Interrogate Extended[/b]
+Almost identical to the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2856326732&searchtext=Interrogate]original[/url] Mod.
+Interrogation includes all NPCs known to the player.
+[*][b]Smelt after Transcribe[/b]
+Manuals are marked for smelting after transcription.
+[*][b]No Click Social[/b]
+  Talking to an NPC instantly maxes favour and interrogates about all known NPC. 
+  Add "Drop Manual" button directly to the talk menu. 
+  Visitors have mood improvements as if five panacea were cast on them
+[*][b]Simulate Attainment Gear on XP consumption[/b]
+  XP consumption is reduced as if negative Attainment gear on the map were equipped. <br/> Just put your heavenshrouding Talisman on a display and never worry about (un-)equipping it again
+
+Almost exhaustive list of all fixes and adjustmens:
+
 [h2]Fixes[/h2]
 [list]
 [*] Spirit Animal generates Leisure when performing any Playing actions or interacting with Disciples.
@@ -12,9 +70,10 @@ SourceCode and Readme: [url]https://github.com/YodaDoge/ACSMods/[/url]
 [*] ESC -> Difficulty -> Environment shows the correct map seed.
 [*] Universe Storage displays items after opening.
 [*] Mindful dressing clothes naked Disciples.
-[*] Disciples who cannot go on adventures due to pending Tribulations are no longer selectable.
-[*] Fixed a rare case where possessed or converted NPCs would still leave the map and sect.
+[*] Selecting characters for adventures displays only valid Disciples.
+[*] Fixed a rare case when possessed or converted NPCs would still leave the map and sect.
 [*] Sub-spirit attachment correctly accounts for the elemental affinities of cultivators and items.
+[*] Stonecutting is no longer always performed before Handworking, accounting for workbench priority. 
 [/list]
 
 [h2]UI Improvements[/h2]
@@ -31,79 +90,35 @@ SourceCode and Readme: [url]https://github.com/YodaDoge/ACSMods/[/url]
 [*] Adventure repeats can be removed via Ctrl+Click on the Recall button.
 [*] Adjusted various map texts for better readability.
 [*] Multiple NPCs can be selected when ordering to consume an item.
-[*] NPC selection when consuming Enlightening Pills includes unenlightened tame animals.
-[*] Roaming tame animals are  marked when assigning a pasture.
+[*] NPC selection when consuming Enlightening Pills now shows unenlightened tame animals instead of humans.
+[*] Roaming tame animals are marked when assigning a pasture.
 [*] Increased the UI-Area of NPC Spells/Miracles.
 [*] The Thought Shards window of Yaogui is large enough to display all effects.
 [*] An alert is displayed when 100 seconds remain before the Shapeshifting Tribulation.
 [*] Press Shift+T with a disciple selected to instruct their mentor to teach
+[*] Rightclick to assign Beds/Cushions/Altars; Talk to visitors; Equip Items; Learn from Manual Pavillion
+[*] Search Panel, adds (秘籍) to NPC's which carry a Friendship Manual
+[*] Agency Overview displays a countdown to the next policy event
+[*] Added thousand separators to many numbers of Shendao cultivators
 [/list]
 
-[h2]Default Features[/h2]
+[h2]NPC Logic improvements[/h2]
 [list]
-[*][b]Handworking Station Priority[/b]
-Handworking is performed at the same priority as Stonecutting while respecting the priority setting on the workbench. 
-[*][b]Smarter Dressers[/b] *
-Mindful Dressers seek out additional items:
+[*] Mindful Dressers seek out additional items:
 Outers equip Handkerchiefs, Bells and Talismans such as SpiritTravel, Cleansing, Agility...
-Xiandao equip Scented Sachets and Dice
-[*][b]Flag NPC with Manual[/b]
-In the Search Panel, NPC's which still carry a Friendship manual have (秘籍) added to their name
-[*][b]Smarter Bedroom Selection[/b]
-Workers prefer beds in rooms with multiple beds and vice versa. Rooms with a single bed are named after their residents.
-[*][b]Reactive Disciples[/b] *
-Many resumable Actvities (leisure, cultivation, hauling etc.) are immediately interrupted when receiving new orders e.g. equip, eat, talk or miracles
-[*][b]Rightclick Support[/b] *
-- Assign Beds/Cushions/Altars
-- Talk to visitors
-- Equip Items
-- Learn from Manual Pavillions
-[*][b]Miracle Overview[/b]
-Bottom left you find an additional Miracle button <br/>
-All learned miracles can be searched and cast directly from this window. <br/>
-Never scramble to find the right inner for your remolding or refinement ever again.
-[*][b]Meditation and Cultivation Tweaks[/b] [i]*[/i]
-Meditation uses Spirit Root Sympathy. 
-Meditation is cancelled upon dropping to 50 Mental State or less 
-Inners on a balanced cultivation plan maintain at least 50 mental state via leisure.
-Inners cultivate cultivate up to their bottleneck; afterwards, they switch to practicing for XP and Qi-regen. 
-Meditation is automatically used when available.
-Standard Bottlenecks (no GC, Adventure, Peon or any costs) are automatically attempted, if chance is >50%
-[b]Elysium Compatible[/b]: This logic is naturally bypassed if the Disciple is managed by Elysium
+Xiandao equip Scented Sachets
+[*] Freshly accepted Disciples start without work priorities and enabled hard working.
+[*] Workers prefer beds in rooms with multiple beds and vice versa. Rooms with a single bed are named after their residents.
+[*] Many non-critical Actvities are immediately interrupted when receiving a players order
 [/list]
-*= Can be disabled in Mod settings
 
-[h2]Optional Features[/h2]
-Following Features must be enabled in the MLL menu (Esc => MLL)
+[h2]Performance improvements[/h2]
 [list]
-[*][b]Auto Pause on Load[/b]
-[*][b]Guard Disabled for Mentors[/b] 
-[*][b]One Click Interrogate Extended[/b]
-Almost identical to the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2856326732&searchtext=Interrogate]original[/url] Mod.
-Interrogation includes all NPCs known to the player.
-[*][b]Brighter Daylight[/b]
-Days are brighter, creating a stronger contrast between day and night.
-[*][b]Smelt after Transcribe[/b]
-Manuals are consumed on sucessful transcription.
-[*][b]Remove Map Fog[/b]
-Disables Map fog on home and adventure Maps.
-[*][b]Map Wide Branch Area[/b]
-Branch area bonus is applied to their respective disciples at all time.
-One such area per branch must exist on the map for this to work.
-[*][b]Recruit without Priorities[/b]
-Freshly accepted Disciples start with hard working enabled and no work priorities.
-[*][b]Animal Autothink[/b]
-You can define which thought shards an animal should use. 
-It will automatically handle thinking, memorizing, studying and forming thoughts.
-[*][b]Immortal Save/Load[/b]
-[*][b]Show next policy event time[/b]
-[*][b]Auto Toggle Talisman[/b]
-Entering Breakthrough, Cultivation, Adventures or Fights will enable appropiate Talismans.
-[*][b]No Click Social[/b]
-  Talking to an NPC instantly maxes favour and interrogates about all known NPC. 
-  Add "Drop Manual" button directly to the talk menu. 
-  Visitors have mood improvements as if five panacea were cast on them
-[*][b]Simulate Attainment Gear on XP consumption[/b]
-  XP consumption is reduced as if negative Attainment gear on the map were equipped. <br/> Just put your heavenshrouding Talisman on a display and never worry about (un-)equipping it again
-
+[*] Savegame loading would copy the file before reading it... not anymore..
+[*] Lowered the polling interval of many non-critical topics from 30 to 1-3 times per second (e.g. messages, area updates, Incarnated spirit creation)
+[*] Improvements to default rendering loop
+[*] Fixed wrong caching duration for some game-objects (Devs accidently used World-Days instead of seconds in some instances)
+[*] Expired NPCs and items that previously remained in save files are now properly removed.
+[*] Old messages (> 1 year) are removed when loading a savefile
+[*] Disabling Fog of War will skip creation of "Fog of War"-instances. Vanilla would instantiate Fog of War even for revealed structures.
 [/list]
