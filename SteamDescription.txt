@@ -1,30 +1,29 @@
-[h1]Yoda's Tweaks and Fixes[/h1]
-Application restart required after enabling this mod! 
+[i]Application restart required after enabling this mod! 
 Can be added/removed from ongoing saves.
-SourceCode and Readme: [url]https://github.com/YodaDoge/ACSMods/[/url]
+SourceCode and Readme: [url]https://github.com/YodaDoge/ACSMods/[/url] [/i]
 
-[h2]>10 different bugfixes[/h2]
-[h2]>20 improvements to existing UI[/h2]
-[h2]~10% more FPS[/h2]
-[h2]~5-20% Smaller savegame size[/h2]
-[h2]Smarter Npc decisions[/h2]
-[h2]Most Features Opt-In to preserve vanilla feeling[/h2]
+[h3]>10 different bugfixes
+>20 improvements to existing UI
+~10% more FPS
+~5-20% Smaller savegame size
+Smarter Npc decisions
+Most Features Opt-In to preserve vanilla feeling[/h3]
 
 [h2]Default Features[/h2]
 [list]
-*[b]Animal Autothink[/b]
-Select thoughts you want an animal to learn. It will autonomously think, memorize and study to attain them.
-*[b]Miracle Overview[/b]
-Added a Miracle button to the bottom left of the screen <br/>
-All learned miracles can be searched and cast directly from this window. <br/>
-Never scramble to find the right inner for your remolding or refinement ever again.
-*[b]Meditation and Cultivation Tweaks[/b][i]*[/i]
-Balanced cultivation plan properly maintains mental state.
-Meditation is automatically used in place of cultivation.
-Meditation uses Spirit Root Sympathy. 
-Meditation is cancelled upon dropping to 50 Mental State or less.
-Inners at their bottleneck practice for XP and Qi-regen. 
-Standard Bottlenecks (no GC, Adventure, Peon or any costs) are automatically attempted
+[*][b]Animal Autothink[/b]
+ Select thoughts you want an animal to learn. It will autonomously think, memorize and study to attain them.
+[*][b]Miracle Overview[/b]
+ Added a Miracle button to the bottom left of the screen <br/>
+ All learned miracles can be searched and cast directly from this window. <br/>
+ Never scramble to find the right inner for your remolding or refinement ever again.
+[*][b]Meditation and Cultivation Tweaks[/b][i]*[/i]
+ Balanced cultivation plan properly maintains mental state.
+ Meditation is automatically used in place of cultivation.
+ Meditation uses Spirit Root Sympathy. 
+ Meditation is cancelled upon dropping to 50 Mental State or less.
+ Inners at their bottleneck practice for XP and Qi-regen. 
+ Standard Bottlenecks (no GC, Adventure, Peon or any costs) are automatically attempted
 [b]Elysium Compatible[/b]: This logic is naturally bypassed if the Disciple is managed by Elysium
 [/list]
 * Can be disabled in Mod settings per savegame
@@ -58,11 +57,14 @@ Manuals are marked for smelting after transcription.
 [*][b]Simulate Attainment Gear on XP consumption[/b]
   XP consumption is reduced as if negative Attainment gear on the map were equipped. <br/> 
   Just put your heavenshrouding Talisman on a display and never worry about (un-)equipping it again
+[/list]
 
 
-Almost exhaustive list of all fixes and adjustmens:
 
-[h2]Fixes[/h2]
+[h2]Almost exhaustive list of all fixes and adjustmens:[/h2]
+[i]If you really want to read all those details[/i]
+
+[h3]Fixes[/h3]
 [list]
 [*] Spirit Animal generates Leisure when performing any Playing actions or interacting with Disciples.
 [*] Artifact Crafting message is no longer removed when the Artifact is hauled.
@@ -78,7 +80,7 @@ Almost exhaustive list of all fixes and adjustmens:
 [*] Player Animals avoid hurting themselves by walking into temperature items
 [/list]
 
-[h2]UI Improvements[/h2]
+[h3]UI Improvements[/h3]
 [list]
 [*] Many windows automatically focus their input fields.
 [*] Search is case-insensitive (Manual Pavilion, Universe, Search Panel).
@@ -105,7 +107,7 @@ Almost exhaustive list of all fixes and adjustmens:
 [*] Additional Messages can be set to ignore in the alert configurator
 [/list]
 
-[h2]NPC Logic improvements[/h2]
+[h3]NPC Logic improvements[/h3]
 [list]
 [*] Mindful Dressers seek out additional items:
 Outers equip Handkerchiefs, Bells and Talismans such as SpiritTravel, Cleansing, Agility...
@@ -115,7 +117,7 @@ Xiandao equip Scented Sachets
 [*] Many non-critical Actvities are immediately interrupted when receiving a players order
 [/list]
 
-[h2]Performance improvements[/h2]
+[h3]Performance improvements[/h3]
 [list]
 [*] Savegame loading would copy the file before reading it... not anymore..
 [*] Lowered the polling interval of many non-critical topics from 30 to 1-3 times per second (e.g. messages, area updates, Incarnated spirit creation)
