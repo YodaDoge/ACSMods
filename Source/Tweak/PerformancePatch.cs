@@ -146,7 +146,7 @@ namespace ACS_Yoda_Tweaks
 			{
 				try
 				{
-					float tooOld = World.Instance.TolSecond - (OneYear + (RemovalInterval / 2));
+					float tooOld = World.Instance.TolSecond - (OneYear * 2);
 					int removed = Sdata.NMsg.data.RemoveAll(x => x._Time < tooOld);
 					KLog.Dbg("removed old messages " + removed);
 				}
