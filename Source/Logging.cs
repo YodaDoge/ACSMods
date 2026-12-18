@@ -84,7 +84,7 @@ namespace ACS_Yoda_Tweaks
 					{
 						if (thing is Npc npc)
 						{
-							AddLog($"stage {npc.Camp}");
+							AddLog($"stage {npc.Camp} da {npc.JobEngine.CurJob?.ToString()} toil {npc.JobEngine.CurJob?.GetCurToil()?.ToString()}");
 						}
 						else if (thing is ItemThing it)
 							AddLog($"{thing.def.Name} {thing.TagData.CheckTag("_WearAble")} {thing.Camp} {thing.Rate}  {thing.def.Item.Equip.NeedSex} ");

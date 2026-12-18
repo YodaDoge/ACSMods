@@ -178,7 +178,8 @@ namespace ACS_Yoda_Tweaks
 				{
 					while (_cracker.Any())
 					{
-						_cracker.RemoveAll(x => !x.IsAlive || ((BuildingHelperFirecracker)x.Target)?.Runing != true);
+						_cracker.RemoveAll(x => !x.IsAlive || x.Target is not BuildingHelperFirecracker 
+												|| ((BuildingHelperFirecracker)x.Target).Runing != true);
 						for (int i = 0; i < _cracker.Count; i++)
 						{
 							var helper = (BuildingHelperFirecracker)_cracker[i].Target;
@@ -193,8 +194,6 @@ namespace ACS_Yoda_Tweaks
 					cr = null;
 				}
 			}
-
-
 
 			[HarmonyPostfix]
 			[HarmonyPatch(typeof(ResourceLoader), "NewGameObjectAsync")]

@@ -10,6 +10,7 @@
     <RootNamespace>ACS_Yoda_Tweaks</RootNamespace>
     <AssemblyName>ACS_Yoda_Tweaks</AssemblyName>
     <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <LangVersion>9.0</LangVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
   </PropertyGroup>
