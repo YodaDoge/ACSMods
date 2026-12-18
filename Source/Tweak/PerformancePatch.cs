@@ -178,21 +178,13 @@ namespace ACS_Yoda_Tweaks
 				{
 					while (_cracker.Any())
 					{
-						try
+						_cracker.RemoveAll(x => !x.IsAlive || ((BuildingHelperFirecracker)x.Target)?.Runing != true);
+						for (int i = 0; i < _cracker.Count; i++)
 						{
-							_cracker.RemoveAll(x => !x.IsAlive || ((BuildingHelperFirecracker)x.Target)?.Runing != true);
-							for (int i = 0; i < _cracker.Count; i++)
-							{
-								var helper = (BuildingHelperFirecracker)_cracker[i].Target;
-								helper.OnStep(0.1f);
-								helper.OnRender(0.1f);
-							}
+							var helper = (BuildingHelperFirecracker)_cracker[i].Target;
+							helper.OnStep(0.1f);
+							helper.OnRender(0.1f);
 						}
-						catch (Exception ex)
-						{
-							ShowMessage(ex);
-						}
-
 						yield return new WaitForSeconds(0.1f);
 					}
 				}
