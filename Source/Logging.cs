@@ -67,6 +67,16 @@ namespace ACS_Yoda_Tweaks
 		[HarmonyPatch]
 		public static class Patch
 		{
+			[HarmonyPrefix]
+			[HarmonyPatch(typeof(ToilIdle), "OnStepToil")]
+			public static void ShowDebugLog(ToilIdle __instance, float dt, KStateQUnit unit)
+			{
+				var npc = __instance.npc;
+				if (npc.Race.RaceType == g_emNpcRaceType.Animal || npc.Camp == XiaWorld.Fight.g_emFightCamp.Player)
+					return;
+				KLog.Dbg($"{__instance.npc?.GetName()} j {__instance.npc.Key} c {__instance.npc.JobEngine}");
+			}
+
 			[HarmonyPostfix]
 			[HarmonyPatch(typeof(Wnd_GameMain), "__clickGamePlayMenu")]
 			public static void ShowDebugLog(EventContext context, Wnd_GameMain __instance)

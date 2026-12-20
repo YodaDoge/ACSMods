@@ -1,14 +1,12 @@
 [i]Application restart required after enabling this mod! 
 Can be added/removed from ongoing saves.
 SourceCode and Readme: [url]https://github.com/YodaDoge/ACSMods/[/url] [/i]
-
 [h3]>10 different bugfixes
 >20 improvements to existing UI
 ~10% more FPS
 ~5-20% Smaller savegame size
 Smarter Npc decisions
 Most Features Opt-In to preserve vanilla feeling[/h3]
-
 [h2]Default Features[/h2]
 [list]
 [*][b]Animal Autothink[/b]
@@ -58,7 +56,6 @@ Manuals are marked for smelting after transcription.
   XP consumption is reduced as if negative Attainment gear on the map were equipped. <br/> 
   Just put your heavenshrouding Talisman on a display and never worry about (un-)equipping it again
 [/list]
-
 
 
 [h2]Almost exhaustive list of all fixes and adjustmens:[/h2]
