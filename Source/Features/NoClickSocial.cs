@@ -23,7 +23,7 @@ public class NoClickSocial : Mod
 	[HarmonyPatch]
 	public static class Patch
 	{
-		private static Npc _target;
+		private static Npc _target; //TODO: WeakReference
 
 		[HarmonyPrefix]
 		[HarmonyPatch(typeof(Wnd_JianghuTalk), "Talk")]
@@ -79,7 +79,8 @@ public class NoClickSocial : Mod
 				else if (targetdef.Esoterica.Type != 0)
 				{
 					JianghuNpcSeed jianghuNpcSeed = JianghuMgr.JHNpcLocaltionSeed2Data(target.JiangHuSeed);
-					itemThing = ThingMgr.Instance.AddEsotericaItemCustomize(0, null, target.PropertyMgr.SuffixName, target.PropertyMgr.Practice.Gong.ElementKind, targetdef.Esoterica.Type, (float)jianghuNpcSeed.l * 0.25f, 1, (g_emGongStageLevel)jianghuNpcSeed.l);
+					g_emGongStageLevel gongLevel = (g_emGongStageLevel)Mathf.Max(1, jianghuNpcSeed.l - 2);
+					itemThing = ThingMgr.Instance.AddEsotericaItemCustomize(0, (Map)null, target.PropertyMgr.SuffixName, target.PropertyMgr.Practice.Gong.ElementKind, targetdef.Esoterica.Type, (float)jianghuNpcSeed.l * 0.25f, gongLevel);
 				}
 
 				if (itemThing != null)
@@ -87,7 +88,8 @@ public class NoClickSocial : Mod
 					itemThing.SetCamp(g_emFightCamp.Player);
 					World.Instance.map.DropItem(itemThing, target.Key, beFound: true, needcarry: true, noself: true, needclick: true, 30f);
 					string key = $"{_target.JiangHuSeed}_{(int)g_emJHNpcDataType.Esoterica}";
-					JianghuMgr.Instance.GetKnowNpcData(target.JiangHuSeed).AddKnowKey(key);
+					var targetData = JianghuMgr.Instance.GetKnowNpcData(target.JiangHuSeed);
+					targetData.AddKnowKey(key);
 				}
 			}
 		}
@@ -106,7 +108,7 @@ public class NoClickSocial : Mod
 			try
 			{
 				var npc = _target;
-				if (npc.JiangHuSeed == 0 || (npc.IsPlayerThing && !npc.IsVistor) || npc.PropertyMgr?.Practice?.GongStateLevel < g_emGongStageLevel.Qi)
+				if (npc.JiangHuSeed == 0 || (npc.IsPlayerThing && !npc.IsVistor) || npc.PropertyMgr?.Practice?.GongStateLevel < g_emGongStageLevel.Qi || npc.PropertyMgr?.Practice?.Gong?.GongKind != g_emGongKind.Dao )
 				{
 					HideManualButton(__instance);
 					return;
