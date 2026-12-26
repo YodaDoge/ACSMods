@@ -80,7 +80,7 @@ public class NoClickSocial : Mod
 				{
 					JianghuNpcSeed jianghuNpcSeed = JianghuMgr.JHNpcLocaltionSeed2Data(target.JiangHuSeed);
 					g_emGongStageLevel gongLevel = (g_emGongStageLevel)Mathf.Max(1, jianghuNpcSeed.l - 2);
-					itemThing = ThingMgr.Instance.AddEsotericaItemCustomize(0, (Map)null, target.PropertyMgr.SuffixName, target.PropertyMgr.Practice.Gong.ElementKind, targetdef.Esoterica.Type, (float)jianghuNpcSeed.l * 0.25f, gongLevel);
+					itemThing = ThingMgr.Instance.AddEsotericaItemCustomize(0, (Map)null, target.PropertyMgr.SuffixName, target.PropertyMgr.Practice.Gong.ElementKind, targetdef.Esoterica.Type, (float)jianghuNpcSeed.l * 0.25f, gongLevel: gongLevel);
 				}
 
 				if (itemThing != null)
