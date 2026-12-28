@@ -29,6 +29,8 @@ namespace ACS_Yoda_Tweaks
 		[HarmonyPatch]
 		public static class Patch
 		{
+			private static bool saidSorry = false;
+
 			[HarmonyPostfix]
 			[HarmonyPatch(typeof(SearchMainPanel), "SetBntInfo")]
 			public static void SetBntInfo(int index, UI_SearchBtn bnt, Thing thing, bool inselect = false)
@@ -36,10 +38,11 @@ namespace ACS_Yoda_Tweaks
 				if (!_info.Enabled)
 					return;
 
-				if (thing.ThingType != g_emThingType.Npc)
-					return;
 				try
 				{
+					if (thing?.ThingType != g_emThingType.Npc)
+						return;
+
 					if (thing is Npc npc)
 					{
 						if (npc.JiangHuSeed == 0 || (npc.IsPlayerThing && !npc.IsVistor) || npc.PropertyMgr?.Practice?.GongStateLevel < g_emGongStageLevel.Qi)
@@ -48,18 +51,19 @@ namespace ACS_Yoda_Tweaks
 
 						var jnpc = JianghuMgr.Instance.GetKnowNpcData(npc.JiangHuSeed);
 
-						if (jnpc == null || jnpc.KnowOther?.Contains(npc.JiangHuSeed + "_"+ (int)g_emJHNpcDataType.Esoterica) != true)
+						if (jnpc == null || jnpc.KnowOther?.Contains(npc.JiangHuSeed + "_" + (int)g_emJHNpcDataType.Esoterica) != true)
 							bnt.m_n172.m_n176.text += " (秘籍)";
-
 					}
 				}
 				catch (Exception ex)
 				{
-					ShowMessage(ex);
+					if (saidSorry == false)
+					{
+						saidSorry = true;
+						KLog.Err(ex.ToString());
+					}
 				}
 			}
-
-
 		}
 	}
 }

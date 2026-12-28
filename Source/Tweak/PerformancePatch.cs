@@ -130,14 +130,68 @@ namespace ACS_Yoda_Tweaks
 			[HarmonyPatch(typeof(CommandMgr), "GetSaveData")]
 			public static void CullSave(MainManager __instance)
 			{
-				if (!_info.Enabled || World.Instance == null || GameMain.Instance == null)
-					return;
+				return; //currently bugged
 
 				if (LastCull > World.Instance.DayCount - RemovalInterval)
 					return;
 				LastCull = (int)World.Instance.DayCount;
 				Save(); //saves last cull
 				PerformanceMod.CullSave();
+			}
+
+			private static HashSet<int> _removedThings = new HashSet<int>();
+			[HarmonyPrefix]
+			[HarmonyPatch(typeof(ThingMgr), "LoadSaveData")]
+			public static void CleanTHings(SL_Things tdata)
+			{
+
+				return; //currently bugged
+				try
+				{
+					_removedThings = new HashSet<int>(
+						tdata.Things.Where(itm =>
+						{
+							if (itm.ThingType == g_emThingType.Item && itm is ItemThing item)
+							{
+								return item.Key == 0 && item.InWhoseBag == 0 && item.InWhoseBag == 0 && item.InWhoseHand == 0;
+							}
+							else if (itm.ThingType == g_emThingType.Npc && itm is Npc npc)
+							{
+								return npc.Key == 0 && npc.IsCorpse && !npc.IsInRemote && npc.InBuilding == null;
+							}
+							return false;
+						}).Select(x => x.ID)
+					);
+					var removed = tdata.Things.RemoveAll(x => _removedThings.Contains(x.ID));
+					KLog.Dbg("Removed {0} old items on load", removed);
+				}
+				catch (Exception ex)
+				{
+					KLog.Err(ex.ToString());
+					_removedThings = null;
+				}
+			}
+
+			[HarmonyPrefix]
+			[HarmonyPatch(typeof(CommandMgr), "LoadSaveData")]
+			public static void CleanCmd(SL_CMDs tdata)
+			{
+				return; //currently bugged
+				try
+				{
+					if (_removedThings != null)
+					{
+						var removed = tdata.CMDs.RemoveAll(x => _removedThings.Contains(x.m_nOwnerID));
+						_removedThings.Clear();
+						KLog.Dbg("Removed {0} Cmd", removed);
+					}
+				}
+				catch (Exception ex)
+				{
+					KLog.Err(ex.ToString());
+					_removedThings.Clear();
+				}
+
 			}
 
 			[HarmonyPrefix]
@@ -155,6 +209,7 @@ namespace ACS_Yoda_Tweaks
 					ShowMessage(ex);
 				}
 			}
+
 			private static Coroutine cr;
 			private static List<WeakReference> _cracker = new List<WeakReference>();
 
@@ -178,7 +233,7 @@ namespace ACS_Yoda_Tweaks
 				{
 					while (_cracker.Any())
 					{
-						_cracker.RemoveAll(x => !x.IsAlive || x.Target is not BuildingHelperFirecracker 
+						_cracker.RemoveAll(x => !x.IsAlive || x.Target is not BuildingHelperFirecracker
 												|| ((BuildingHelperFirecracker)x.Target).Runing != true);
 						for (int i = 0; i < _cracker.Count; i++)
 						{
