@@ -12,8 +12,8 @@ Most Features Opt-In to preserve vanilla feeling[/h3]
 [*][b]Animal Autothink[/b]
  Select thoughts you want an animal to learn. It will autonomously think, memorize and study to attain them.
 [*][b]Miracle Overview[/b]
- Added a Miracle button to the bottom left of the screen <br/>
- All learned miracles can be searched and cast directly from this window. <br/>
+ Added a Miracle button to the bottom left of the screen 
+ All learned miracles can be searched and cast directly from this window. 
  Never scramble to find the right inner for your remolding or refinement ever again.
 [*][b]Meditation and Cultivation Tweaks[/b][i]*[/i]
  Balanced cultivation plan properly maintains mental state.
@@ -53,7 +53,7 @@ Manuals are marked for smelting after transcription.
   Add "Drop Manual" button directly to the talk menu. 
   Visitors receive mood improvements as if five panacea were cast on them
 [*][b]Simulate Attainment Gear on XP consumption[/b]
-  XP consumption is reduced as if negative Attainment gear on the map were equipped. <br/> 
+  XP consumption is reduced as if negative Attainment gear on the map were equipped.  
   Just put your heavenshrouding Talisman on a display and never worry about (un-)equipping it again
 [/list]
 
